@@ -104,11 +104,11 @@
         <div class="truncate">
           <h1 class="text-sm sm:text-base font-semibold tracking-tight leading-none text-white flex items-center gap-2">
             <span>@sideofiman <span class="text-zinc-400 font-normal">Studio</span></span>
-            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-studio-accent/20 text-studio-accent border border-studio-accent/40">v5.4</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-studio-accent/20 text-studio-accent border border-studio-accent/40">v6.3</span>
           </h1>
-          <p class="text-[11px] text-zinc-500 mt-0.5 hidden sm:block">Watermarker & Kolase Studio • Export siap sosmed</p>
+          <p class="text-[11px] text-zinc-500 mt-0.5 hidden sm:block">Watermarker, Kolase & Showcase Studio</p>
         </div>
-        <!-- Main App Tabs (v5) -->
+        <!-- Main App Tabs (v6.0) -->
         <div class="flex items-center bg-studio-bg border border-studio-border rounded-lg p-0.5 shrink-0 ml-2">
           <button type="button" id="mainTabWatermarker" onclick="switchMainTab('watermarker')" class="px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition bg-studio-card text-white shadow-sm cursor-pointer flex items-center gap-1.5">
             <i data-lucide="stamp" class="w-3.5 h-3.5"></i>
@@ -117,6 +117,10 @@
           <button type="button" id="mainTabCollage" onclick="switchMainTab('collage')" class="px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition text-zinc-400 hover:text-zinc-200 cursor-pointer flex items-center gap-1.5">
             <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
             <span>Kolase</span>
+          </button>
+          <button type="button" id="mainTabShowcase" onclick="switchMainTab('showcase')" class="px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition text-zinc-400 hover:text-zinc-200 cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="gallery-vertical-end" class="w-3.5 h-3.5"></i>
+            <span>Showcase</span>
           </button>
         </div>
       </div>
@@ -129,6 +133,10 @@
         </button>
         <input id="fileInput" type="file" accept="image/*" multiple class="hidden" />
         <input id="collageFileInput" type="file" accept="image/*" multiple class="hidden" />
+        <input id="showcasePhotoInput" type="file" accept="image/*" multiple class="hidden" />
+        <input id="showcaseBgInput" type="file" accept="image/*" class="hidden" />
+        <input id="showcaseWmPngInput" type="file" accept="image/png,image/webp,image/svg+xml" class="hidden" />
+        <input id="wmPngInput" type="file" accept="image/png,image/webp,image/svg+xml" class="hidden" />
       </div>
     </div>
   </header>
@@ -333,6 +341,19 @@
           <label class="text-[11px] text-zinc-400 block">Teks Watermark</label>
           <input id="wmTextInput" type="text" value="COPYRIGHT©SIDEOFIMAN. ALL RIGHTS RESERVED"
             class="w-full bg-studio-bg border border-studio-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-studio-accent/70 font-wm tracking-wider" />
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-[11px] text-zinc-400">Warna Teks</span>
+            <div class="grid grid-cols-2 gap-1.5 w-36">
+              <button type="button" id="btnWmColorWhite" onclick="setWmTextColor('#FFFFFF')" class="py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-white border border-zinc-500"></span>
+                Putih
+              </button>
+              <button type="button" id="btnWmColorBlack" onclick="setWmTextColor('#000000')" class="py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-black border border-zinc-500"></span>
+                Hitam
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Opsi PNG Kustom -->
@@ -346,7 +367,6 @@
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
-          <input id="wmPngInput" type="file" accept="image/png,image/webp,image/svg+xml" class="hidden" />
           <div id="wmPngPreviewBox" class="hidden p-2 rounded-lg bg-black/50 border border-studio-border flex items-center justify-between gap-2">
             <img id="wmPngPreviewImg" src="" alt="Watermark PNG" class="h-6 max-w-[180px] object-contain" />
             <span class="text-[10px] text-emerald-400">Tersimpan</span>
@@ -515,7 +535,7 @@
       <!-- Collage Uploaded Photos Strip -->
       <div class="bg-studio-panel border border-studio-border rounded-xl p-3">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-medium text-zinc-300">Slot Foto Kolase (<span id="collagePhotoCount">0</span>/9)</span>
+          <span class="text-xs font-medium text-zinc-300">Slot Foto Kolase (<span id="collagePhotoCount">0</span>/10)</span>
           <button type="button" onclick="document.getElementById('collageFileInput').click()" class="text-[11px] text-studio-accent hover:underline transition cursor-pointer inline-flex items-center gap-1">
             <i data-lucide="plus" class="w-3 h-3"></i> Tambah Foto
           </button>
@@ -565,6 +585,8 @@
             <button type="button" data-layout="grid-2x3" onclick="setCollageLayout('grid-2x3')" class="clayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 2 × 3 (6 Foto)</button>
             <button type="button" data-layout="grid-3x2" onclick="setCollageLayout('grid-3x2')" class="clayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 3 × 2 (6 Foto)</button>
             <button type="button" data-layout="grid-3x3" onclick="setCollageLayout('grid-3x3')" class="clayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 3 × 3 (9 Foto)</button>
+            <button type="button" data-layout="grid-2x5" onclick="setCollageLayout('grid-2x5')" class="clayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 2 × 5 (10 Foto)</button>
+            <button type="button" data-layout="grid-5x2" onclick="setCollageLayout('grid-5x2')" class="clayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 5 × 2 (10 Foto)</button>
           </div>
         </div>
       </div>
@@ -697,154 +719,435 @@
     </aside>
   </main>
 
+  <!-- Main Workspace (Tab 3: Showcase / Matte Frame - v6.0) -->
+  <main id="showcaseView" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- Left/Center: Showcase Preview Stage -->
+    <section class="lg:col-span-8 flex flex-col gap-4 min-w-0">
+
+      <!-- Showcase Info Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-studio-panel border border-studio-border rounded-xl px-3.5 py-2.5 text-xs">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-studio-accent/15 text-studio-accent border border-studio-accent/30 shrink-0">
+            <i data-lucide="gallery-vertical-end" class="w-3 h-3"></i>
+            Mode Showcase
+          </span>
+          <span id="showcaseFileName" class="text-zinc-300 font-medium truncate">Belum ada foto utama</span>
+        </div>
+        <button type="button" onclick="clearShowcasePhoto()" class="text-zinc-500 hover:text-red-400 inline-flex items-center gap-1 transition cursor-pointer">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Hapus Foto</span>
+        </button>
+      </div>
+
+      <!-- Showcase Canvas Stage -->
+      <div class="canvas-stage relative w-full min-h-[460px] sm:min-h-[580px] rounded-2xl border border-dashed border-studio-border bg-studio-panel/60 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+        <div class="flex flex-col items-center justify-center w-full h-full">
+          <div class="relative shadow-2xl shadow-black/70 rounded-lg overflow-hidden ring-1 ring-white/10 max-h-[68vh] flex items-center justify-center bg-black">
+            <canvas id="showcaseCanvas" class="max-w-full max-h-[68vh] w-auto h-auto block cursor-pointer" title="Klik foto di preview untuk memilih slot"></canvas>
+          </div>
+          <div class="mt-3 flex items-center gap-3 text-[11px] text-zinc-500">
+            <span id="showcaseResLabel">1080 × 1920 px (9:16 Story)</span>
+            <span>•</span>
+            <span>Klik foto di preview untuk memilih slot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Showcase Thumbnail Strip (v6.2 - Max 3 Foto) -->
+      <div class="bg-studio-panel border border-studio-border rounded-xl p-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-zinc-300">Foto Showcase (<span id="showcasePhotoCount">0</span>/10)</span>
+          <button type="button" onclick="document.getElementById('showcasePhotoInput').click()" class="text-[11px] text-studio-accent hover:underline transition cursor-pointer inline-flex items-center gap-1">
+            <i data-lucide="plus" class="w-3 h-3"></i> Tambah Foto
+          </button>
+        </div>
+        <div id="showcasePhotoList" class="flex gap-2.5 overflow-x-auto pb-1">
+          <p class="text-[11px] text-zinc-500 py-2">Belum ada foto. Klik "Upload Foto" atau "Tambah Foto" (maks. 10 foto).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Showcase Control Panel -->
+    <aside class="lg:col-span-4 flex flex-col gap-4">
+
+      <!-- Showcase Panel 1: Rasio & Foto Utama -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-4">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+          <i data-lucide="ratio" class="w-3.5 h-3.5 text-studio-accent"></i>
+          Rasio & Foto Utama
+        </h3>
+
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-sratio="9:16" onclick="setShowcaseRatio('9:16')" class="sratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">9:16</button>
+          <button type="button" data-sratio="2:3" onclick="setShowcaseRatio('2:3')" class="sratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">2:3</button>
+          <button type="button" data-sratio="3:4" onclick="setShowcaseRatio('3:4')" class="sratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">3:4</button>
+          <button type="button" data-sratio="4:5" onclick="setShowcaseRatio('4:5')" class="sratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">4:5</button>
+          <button type="button" data-sratio="16:9" onclick="setShowcaseRatio('16:9')" class="sratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">16:9</button>
+          <button type="button" data-sratio="3:2" onclick="setShowcaseRatio('3:2')" class="sratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">3:2</button>
+          <button type="button" data-sratio="4:3" onclick="setShowcaseRatio('4:3')" class="sratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">4:3</button>
+          <button type="button" data-sratio="5:4" onclick="setShowcaseRatio('5:4')" class="sratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">5:4</button>
+        </div>
+
+        <!-- Rasio Gambar di Dalam Kanvas (v6.1) -->
+        <div>
+          <label class="text-[11px] text-zinc-400 block mb-1.5">Rasio Gambar</label>
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" data-siratio="auto" onclick="setShowcaseImgRatio('auto')" class="siratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">Asli</button>
+            <button type="button" data-siratio="9:16" onclick="setShowcaseImgRatio('9:16')" class="siratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">9:16</button>
+            <button type="button" data-siratio="2:3" onclick="setShowcaseImgRatio('2:3')" class="siratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">2:3</button>
+            <button type="button" data-siratio="3:4" onclick="setShowcaseImgRatio('3:4')" class="siratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">3:4</button>
+            <button type="button" data-siratio="4:5" onclick="setShowcaseImgRatio('4:5')" class="siratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">4:5</button>
+            <button type="button" data-siratio="16:9" onclick="setShowcaseImgRatio('16:9')" class="siratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">16:9</button>
+            <button type="button" data-siratio="3:2" onclick="setShowcaseImgRatio('3:2')" class="siratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">3:2</button>
+            <button type="button" data-siratio="4:3" onclick="setShowcaseImgRatio('4:3')" class="siratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">4:3</button>
+            <button type="button" data-siratio="5:4" onclick="setShowcaseImgRatio('5:4')" class="siratio-btn py-1.5 text-[11px] font-medium rounded-lg border transition cursor-pointer">5:4</button>
+          </div>
+        </div>
+
+        <button type="button" onclick="document.getElementById('showcasePhotoInput').click()" class="w-full py-2 px-3 rounded-xl bg-studio-card border border-studio-border hover:border-studio-accent/60 text-xs text-zinc-200 font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer">
+          <i data-lucide="image-plus" class="w-4 h-4 text-studio-accent"></i>
+          Tambah / Pilih Foto (Maks. 10)
+        </button>
+
+        <!-- Pola / Layout Showcase (Simetris) -->
+        <div>
+          <label class="text-[11px] text-zinc-400 block mb-1.5">Pola / Layout (Simetris)</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-slayout="auto" onclick="setShowcaseLayout('auto')" class="slayout-btn col-span-2 py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Otomatis (Sesuai Jumlah & Orientasi)</button>
+            <button type="button" data-slayout="2-col" onclick="setShowcaseLayout('2-col')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">2 Kolom (1×2)</button>
+            <button type="button" data-slayout="2-row" onclick="setShowcaseLayout('2-row')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">2 Baris (2×1)</button>
+            <button type="button" data-slayout="3-col" onclick="setShowcaseLayout('3-col')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">3 Kolom (1×3)</button>
+            <button type="button" data-slayout="3-row" onclick="setShowcaseLayout('3-row')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">3 Baris (3×1)</button>
+            <button type="button" data-slayout="grid-2x2" onclick="setShowcaseLayout('grid-2x2')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 2 × 2 (4 Foto)</button>
+            <button type="button" data-slayout="grid-2x3" onclick="setShowcaseLayout('grid-2x3')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 2 × 3 (6 Foto)</button>
+            <button type="button" data-slayout="grid-3x2" onclick="setShowcaseLayout('grid-3x2')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 3 × 2 (6 Foto)</button>
+            <button type="button" data-slayout="grid-3x3" onclick="setShowcaseLayout('grid-3x3')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 3 × 3 (9 Foto)</button>
+            <button type="button" data-slayout="grid-2x5" onclick="setShowcaseLayout('grid-2x5')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 2 × 5 (10 Foto)</button>
+            <button type="button" data-slayout="grid-5x2" onclick="setShowcaseLayout('grid-5x2')" class="slayout-btn py-1.5 px-2 text-[11px] font-medium rounded-lg border transition cursor-pointer">Grid 5 × 2 (10 Foto)</button>
+          </div>
+        </div>
+
+        <!-- Rotasi -->
+        <div>
+          <label class="text-[11px] text-zinc-400 block mb-1.5">Rotasi Foto</label>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-srot="0" onclick="setShowcaseRotation(0)" class="srot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer">0°</button>
+            <button type="button" data-srot="90" onclick="setShowcaseRotation(90)" class="srot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer">90°</button>
+            <button type="button" data-srot="180" onclick="setShowcaseRotation(180)" class="srot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer">180°</button>
+            <button type="button" data-srot="270" onclick="setShowcaseRotation(270)" class="srot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer">270°</button>
+          </div>
+        </div>
+
+        <!-- Ukuran & Posisi Y -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-zinc-400">Ukuran Foto</span>
+              <span id="valShowcaseScale" class="text-zinc-200 font-medium">92%</span>
+            </div>
+            <input id="sliderShowcaseScale" type="range" min="30" max="100" value="92" class="w-full" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-zinc-400">Posisi Y</span>
+              <span id="valShowcasePosY" class="text-zinc-200 font-medium">48%</span>
+            </div>
+            <input id="sliderShowcasePosY" type="range" min="15" max="85" value="48" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Jarak Antar Foto (v6.2) -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px]">
+            <span class="text-zinc-400">Jarak Antar Foto (Gap)</span>
+            <span id="valShowcaseGap" class="text-zinc-200 font-medium">24 px</span>
+          </div>
+          <input id="sliderShowcaseGap" type="range" min="0" max="100" value="24" class="w-full" />
+        </div>
+
+        <!-- Urutan & Framing Per Foto Terpilih (v6.2) -->
+        <div class="pt-3 border-t border-studio-border flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+              Atur Foto <span id="showcaseSelectedSlotNum" class="text-studio-accent ml-0.5">—</span>
+            </span>
+            <button type="button" onclick="resetShowcaseSlot()" class="text-[11px] text-zinc-500 hover:text-zinc-200 transition cursor-pointer">Reset Slot</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="moveShowcasePhoto(-1)" class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1">
+              <i data-lucide="arrow-left" class="w-3 h-3"></i> Geser Kiri
+            </button>
+            <button type="button" onclick="moveShowcasePhoto(1)" class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1">
+              Geser Kanan <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+            <button type="button" onclick="removeShowcasePhoto(showcaseState.activeSlot)" class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-400 hover:text-red-400 hover:border-red-500/40 transition cursor-pointer inline-flex items-center justify-center gap-1">
+              <i data-lucide="trash-2" class="w-3 h-3"></i> Hapus
+            </button>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-zinc-400">Zoom Dalam Slot</span>
+              <span id="valShowcaseSlotZoom" class="text-zinc-200 font-medium">100%</span>
+            </div>
+            <input id="sliderShowcaseSlotZoom" type="range" min="100" max="250" value="100" class="w-full" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-zinc-400">Geser X</span>
+                <span id="valShowcaseSlotX" class="text-zinc-200 font-medium">0%</span>
+              </div>
+              <input id="sliderShowcaseSlotX" type="range" min="-50" max="50" value="0" class="w-full" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-zinc-400">Geser Y</span>
+                <span id="valShowcaseSlotY" class="text-zinc-200 font-medium">0%</span>
+              </div>
+              <input id="sliderShowcaseSlotY" type="range" min="-50" max="50" value="0" class="w-full" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Showcase Panel 2: Background -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+          <i data-lucide="wallpaper" class="w-3.5 h-3.5 text-studio-accent"></i>
+          Background
+        </h3>
+
+        <div class="grid grid-cols-2 gap-1.5 bg-studio-bg p-1 rounded-xl border border-studio-border">
+          <button id="btnShowcaseBgSolid" type="button" onclick="setShowcaseBgMode('solid')" class="py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white cursor-pointer">
+            Solid Color
+          </button>
+          <button id="btnShowcaseBgImage" type="button" onclick="setShowcaseBgMode('image')" class="py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200 cursor-pointer">
+            Gambar BG
+          </button>
+        </div>
+
+        <div id="showcaseBgSolidOpts" class="flex items-center gap-2">
+          <button type="button" onclick="setShowcaseBgColor('#3B0B0B')" class="w-7 h-7 rounded-lg bg-[#3B0B0B] border border-zinc-600 hover:scale-105 transition cursor-pointer" title="Merah Marun"></button>
+          <button type="button" onclick="setShowcaseBgColor('#0C0C0E')" class="w-7 h-7 rounded-lg bg-[#0C0C0E] border border-zinc-600 hover:scale-105 transition cursor-pointer" title="Hitam Matte"></button>
+          <button type="button" onclick="setShowcaseBgColor('#FFFFFF')" class="w-7 h-7 rounded-lg bg-white border border-zinc-600 hover:scale-105 transition cursor-pointer" title="Putih"></button>
+          <button type="button" onclick="setShowcaseBgColor('#F3EFE6')" class="w-7 h-7 rounded-lg bg-[#F3EFE6] border border-zinc-600 hover:scale-105 transition cursor-pointer" title="Krem Film"></button>
+          <div class="flex items-center gap-2 ml-auto bg-studio-bg border border-studio-border rounded-lg px-2 py-1">
+            <input id="inputShowcaseBgColor" type="color" value="#3B0B0B" class="w-5 h-5 bg-transparent border-0 p-0 cursor-pointer rounded" />
+            <span id="valShowcaseBgColor" class="text-[11px] font-mono text-zinc-300 uppercase">#3B0B0B</span>
+          </div>
+        </div>
+
+        <div id="showcaseBgImageOpts" class="hidden flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="document.getElementById('showcaseBgInput').click()" class="flex-1 py-2 px-3 rounded-lg border border-dashed border-studio-border bg-studio-bg hover:border-studio-accent/60 text-xs text-zinc-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              <span id="showcaseBgBtnLabel">Upload Gambar Background</span>
+            </button>
+            <button id="btnClearShowcaseBg" type="button" onclick="clearShowcaseBg()" class="hidden p-2 rounded-lg border border-studio-border bg-studio-bg text-zinc-400 hover:text-red-400 transition cursor-pointer" title="Hapus background">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Showcase Panel 3: Border Foto -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+          <i data-lucide="frame" class="w-3.5 h-3.5 text-studio-accent"></i>
+          Border Foto
+        </h3>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px]">
+            <span class="text-zinc-400">Ukuran Border</span>
+            <span id="valShowcaseBorderSize" class="text-zinc-200 font-medium">5 px</span>
+          </div>
+          <input id="sliderShowcaseBorderSize" type="range" min="0" max="60" value="5" class="w-full" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="setShowcaseBorderColor('#000000')" class="w-7 h-7 rounded-lg bg-black border border-zinc-600 hover:scale-105 transition cursor-pointer" title="Hitam"></button>
+          <button type="button" onclick="setShowcaseBorderColor('#FFFFFF')" class="w-7 h-7 rounded-lg bg-white border border-zinc-600 hover:scale-105 transition cursor-pointer" title="Putih"></button>
+          <button type="button" onclick="setShowcaseBorderColor('#F3EFE6')" class="w-7 h-7 rounded-lg bg-[#F3EFE6] border border-zinc-600 hover:scale-105 transition cursor-pointer" title="Krem Film"></button>
+          <div class="flex items-center gap-2 ml-auto bg-studio-bg border border-studio-border rounded-lg px-2 py-1">
+            <input id="inputShowcaseBorderColor" type="color" value="#000000" class="w-5 h-5 bg-transparent border-0 p-0 cursor-pointer rounded" />
+            <span id="valShowcaseBorderColor" class="text-[11px] font-mono text-zinc-300 uppercase">#000000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Showcase Panel 4: Watermark -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+            <i data-lucide="stamp" class="w-3.5 h-3.5 text-studio-accent"></i>
+            Watermark
+          </h3>
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer">
+            <input id="toggleShowcaseWm" type="checkbox" checked class="accent-[#e8b954] rounded" />
+            <span>Aktif</span>
+          </label>
+        </div>
+
+        <!-- Mode Watermark: Teks / PNG Kustom (v6.1) -->
+        <div class="grid grid-cols-2 gap-1.5 bg-studio-bg p-1 rounded-xl border border-studio-border">
+          <button id="btnShowcaseWmText" type="button" onclick="setShowcaseWmMode('text')" class="py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white cursor-pointer">
+            Teks Default
+          </button>
+          <button id="btnShowcaseWmPng" type="button" onclick="setShowcaseWmMode('png')" class="py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200 cursor-pointer">
+            PNG Kustom
+          </button>
+        </div>
+
+        <!-- Opsi Teks (1 Baris) -->
+        <div id="showcaseWmTextOpts" class="space-y-2">
+          <input id="showcaseWmText" type="text" value="COPYRIGHT©SIDEOFIMAN. ALL RIGHTS RESERVED" placeholder="Teks Watermark"
+            class="w-full bg-studio-bg border border-studio-border rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-studio-accent/70 font-wm tracking-wider" />
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-zinc-400">Warna Teks</span>
+            <div class="grid grid-cols-2 gap-1.5 w-36">
+              <button type="button" id="btnShowcaseWmColorWhite" onclick="setShowcaseWmTextColor('#FFFFFF')" class="py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-white border border-zinc-500"></span>
+                Putih
+              </button>
+              <button type="button" id="btnShowcaseWmColorBlack" onclick="setShowcaseWmTextColor('#000000')" class="py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-black border border-zinc-500"></span>
+                Hitam
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opsi PNG Kustom -->
+        <div id="showcaseWmPngOpts" class="hidden space-y-2">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="document.getElementById('showcaseWmPngInput').click()" class="flex-1 py-2 px-3 rounded-lg border border-dashed border-studio-border bg-studio-bg hover:border-studio-accent/60 text-xs text-zinc-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              <span id="showcaseWmPngBtnLabel">Upload PNG Watermark</span>
+            </button>
+            <button id="btnClearShowcaseWmPng" type="button" onclick="clearShowcaseWmPng()" class="hidden p-2 rounded-lg border border-studio-border bg-studio-bg text-zinc-400 hover:text-red-400 transition cursor-pointer" title="Hapus PNG watermark">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="showcaseWmPngPreviewBox" class="hidden bg-studio-bg border border-studio-border rounded-lg p-2 flex items-center justify-center">
+            <img id="showcaseWmPngPreviewImg" alt="Preview PNG Watermark" class="max-h-10 object-contain" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px]">
+              <span class="text-zinc-400">Jarak</span>
+              <span id="valShowcaseWmGap" class="text-zinc-200 font-medium">34</span>
+            </div>
+            <input id="sliderShowcaseWmGap" type="range" min="12" max="140" value="34" class="w-full" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px]">
+              <span class="text-zinc-400">Ukuran</span>
+              <span id="valShowcaseWmSize" class="text-zinc-200 font-medium">22</span>
+            </div>
+            <input id="sliderShowcaseWmSize" type="range" min="12" max="60" value="22" class="w-full" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px]">
+              <span class="text-zinc-400">Opacity</span>
+              <span id="valShowcaseWmOpacity" class="text-zinc-200 font-medium">90%</span>
+            </div>
+            <input id="sliderShowcaseWmOpacity" type="range" min="15" max="100" value="90" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Showcase Panel 5: Export -->
+      <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-studio-accent"></i>
+            Export Showcase
+          </h3>
+          <div class="flex items-center gap-1.5">
+            <select id="showcaseExportScale" class="bg-studio-bg border border-studio-border rounded-lg px-2 py-1 text-[11px] text-zinc-200 focus:outline-none cursor-pointer">
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+              <option value="3">3x</option>
+            </select>
+            <select id="showcaseExportFormat" class="bg-studio-bg border border-studio-border rounded-lg px-2 py-1 text-[11px] text-zinc-200 focus:outline-none cursor-pointer">
+              <option value="image/jpeg">JPG (92% HQ)</option>
+              <option value="image/png">PNG (Lossless)</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btnDownloadShowcase" type="button" onclick="downloadShowcase()"
+          class="w-full py-2.5 px-4 rounded-xl bg-studio-accent text-black font-semibold text-xs inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Download Showcase
+        </button>
+      </div>
+    </aside>
+  </main>
+
   <script>
     // =========================================================================
-    // STATE APLIKASI
+    // SHARED CONSTANTS, NAVIGATION & HELPERS
     // =========================================================================
-    const STORAGE_KEY_PNG = 'sideofiman_custom_wm_png';
-    const STORAGE_KEY_TEXT = 'sideofiman_custom_wm_text';
-
     const RATIO_PRESETS = {
       '9:16': { w: 1080, h: 1920, label: '9:16 Story', isPortrait: true },
-      '16:9': { w: 1920, h: 1080, label: '16:9 Wide', isPortrait: false },
-      '3:2':  { w: 1800, h: 1200, label: '3:2', isPortrait: false },
       '2:3':  { w: 1200, h: 1800, label: '2:3', isPortrait: true },
-      '4:3':  { w: 1600, h: 1200, label: '4:3', isPortrait: false },
       '3:4':  { w: 1200, h: 1600, label: '3:4', isPortrait: true },
       '4:5':  { w: 1080, h: 1350, label: '4:5', isPortrait: true },
+      '16:9': { w: 1920, h: 1080, label: '16:9 Wide', isPortrait: false },
+      '3:2':  { w: 1800, h: 1200, label: '3:2', isPortrait: false },
+      '4:3':  { w: 1600, h: 1200, label: '4:3', isPortrait: false },
       '5:4':  { w: 1350, h: 1080, label: '5:4', isPortrait: false },
     };
 
-    const state = {
-      ratio: '9:16', // default fallback jika belum ada foto
-      autoRotate: true,
-      applyAll: {
-        ratio: false,
-        framing: false,
-        watermark: false,
-        border: false,
-      },
-      photos: [],    // array of photo objects with individual ratio, framing, watermark, & border settings
-      activeIndex: -1,
-      border: {      // default template border untuk foto baru
-        size: 0,
-        color: '#FFFFFF',
-      },
-      watermark: {   // default template untuk foto yang baru diupload
-        enabled: true,
-        mode: 'text', // 'text' | 'png'
-        text: localStorage.getItem(STORAGE_KEY_TEXT) || 'COPYRIGHT©SIDEOFIMAN. ALL RIGHTS RESERVED',
-        pngDataUrl: localStorage.getItem(STORAGE_KEY_PNG) || null,
-        pngImg: null,
-        preset: 'left-vertical',
-        x: 10,       // persen dari lebar canvas
-        y: 50,       // persen dari tinggi canvas
-        size: 24,    // ukuran font (mode text) atau skala persentase (mode png)
-        opacity: 92, // 15-100
-        rotation: 90 // derajat (90° CW = vertikal atas ke bawah)
-      }
-    };
-
-    function createWatermarkCopy(src) {
-      return {
-        enabled: src.enabled,
-        mode: src.mode,
-        text: src.text,
-        pngDataUrl: src.pngDataUrl,
-        pngImg: src.pngImg,
-        preset: src.preset,
-        x: src.x,
-        y: src.y,
-        size: src.size,
-        opacity: src.opacity,
-        rotation: src.rotation,
-      };
-    }
-
-    function createBorderCopy(src) {
-      return {
-        size: src.size,
-        color: src.color,
-      };
-    }
-
-    function getActiveBorder() {
-      const photo = getActivePhoto();
-      return photo ? photo.border : state.border;
-    }
-
-    function getActiveWatermark() {
-      const photo = getActivePhoto();
-      return photo ? photo.watermark : state.watermark;
-    }
-
-    function getActiveRatio() {
-      const photo = getActivePhoto();
-      return photo ? photo.ratio : state.ratio;
-    }
-
-    function toggleApplyAll(section, checked) {
-      state.applyAll[section] = checked;
-
-      // Sinkronkan checkbox ratio desktop & mobile
-      if (section === 'ratio') {
-        document.querySelectorAll('.apply-all-ratio').forEach(cb => {
-          cb.checked = checked;
-        });
-      }
-
-      if (!checked) return;
-
-      const active = getActivePhoto();
-      if (!active || state.photos.length <= 1) return;
-
-      if (section === 'ratio') {
-        state.photos.forEach(p => {
-          p.ratio = active.ratio;
-          p.rotation = computeAutoRotation(p.isLandscape, p.ratio, p.autoRotate);
-        });
-        showToast(`Rasio ${active.ratio} diterapkan ke semua foto.`, 'success');
-      } else if (section === 'framing') {
-        state.photos.forEach(p => {
-          p.autoRotate = active.autoRotate;
-          p.rotation = active.rotation;
-          p.zoom = active.zoom;
-          p.offsetX = active.offsetX;
-          p.offsetY = active.offsetY;
-        });
-        showToast('Setting framing & rotasi diterapkan ke semua foto.', 'success');
-      } else if (section === 'watermark') {
-        state.photos.forEach(p => {
-          p.watermark = createWatermarkCopy(active.watermark);
-        });
-        showToast('Setting watermark diterapkan ke semua foto.', 'success');
-      } else if (section === 'border') {
-        state.photos.forEach(p => {
-          p.border = createBorderCopy(active.border);
-        });
-        showToast('Setting border diterapkan ke semua foto.', 'success');
-      }
-
-      updateUIState();
-      renderPreview();
-    }
-
-    // Canvas refs
-    const previewCanvas = document.getElementById('previewCanvas');
-    const previewCtx = previewCanvas.getContext('2d');
-
-    // Optimasi v5.4: Skala preview lebih ringan, proxy kecil, thumbnail mini, & Object URL
     const PREVIEW_SCALE = 0.35;
     const PREVIEW_MAX_DIM = 600;
     const THUMB_MAX_DIM = 160;
-    let wmRafId = null;
-    let collageRafId = null;
+    let activeMainTab = 'watermarker';
+
+    function getRatioPreset(ratioKey) {
+      return RATIO_PRESETS[ratioKey] || RATIO_PRESETS['9:16'];
+    }
+
+    function getCanvasDims(ratioKey) {
+      const preset = getRatioPreset(ratioKey);
+      return { w: preset.w, h: preset.h };
+    }
+
+    function getExportExtension(mimeType) {
+      return mimeType === 'image/png' ? 'png' : 'jpg';
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-studio-panel border-studio-border text-zinc-100',
+        success: 'bg-emerald-950/90 border-emerald-700/60 text-emerald-200',
+        error: 'bg-red-950/90 border-red-700/60 text-red-200'
+      };
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 translate-y-1 opacity-0 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-1', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-1');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
 
     function createPreviewProxy(img) {
       const natW = img.naturalWidth;
       const natH = img.naturalHeight;
       const maxDim = Math.max(natW, natH);
-
       let previewImg = img;
       let previewW = natW;
       let previewH = natH;
@@ -861,8 +1164,6 @@
         octx.drawImage(img, 0, 0, previewW, previewH);
         previewImg = off;
       }
-
-      // Thumbnail kecil khusus strip bawah agar hemat memori & render cepat
       let thumbSrc = img.src;
       if (maxDim > THUMB_MAX_DIM) {
         const tRatio = THUMB_MAX_DIM / maxDim;
@@ -877,7 +1178,6 @@
         tctx.drawImage(previewImg, 0, 0, tw, th);
         thumbSrc = tCanvas.toDataURL('image/jpeg', 0.72);
       }
-
       return { img: previewImg, w: previewW, h: previewH, thumbSrc };
     }
 
@@ -888,14 +1188,835 @@
       }
     }
 
-    // =========================================================================
-    // COLLAGE STATE & INIT (v5.4)
-    // =========================================================================
-    // COLLAGE STATE & INIT (v5.2)
-    // =========================================================================
-    const MAX_COLLAGE_PHOTOS = 9;
-    let currentMainTab = 'watermarker';
+    function switchMainTab(tab) {
+      activeMainTab = tab;
+      const wmView = document.getElementById('watermarkerView');
+      const colView = document.getElementById('collageView');
+      const showView = document.getElementById('showcaseView');
+      const btnWm = document.getElementById('mainTabWatermarker');
+      const btnCol = document.getElementById('mainTabCollage');
+      const btnShow = document.getElementById('mainTabShowcase');
 
+      const activeClass = 'px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition bg-studio-card text-white shadow-sm cursor-pointer flex items-center gap-1.5';
+      const inactiveClass = 'px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition text-zinc-400 hover:text-zinc-200 cursor-pointer flex items-center gap-1.5';
+
+      wmView?.classList.toggle('hidden', tab !== 'watermarker');
+      colView?.classList.toggle('hidden', tab !== 'collage');
+      showView?.classList.toggle('hidden', tab !== 'showcase');
+
+      if (btnWm) btnWm.className = tab === 'watermarker' ? activeClass : inactiveClass;
+      if (btnCol) btnCol.className = tab === 'collage' ? activeClass : inactiveClass;
+      if (btnShow) btnShow.className = tab === 'showcase' ? activeClass : inactiveClass;
+
+      if (tab === 'collage') {
+        updateCollageUI();
+        renderCollage();
+      } else if (tab === 'showcase') {
+        updateShowcaseUI();
+        renderShowcase();
+      } else {
+        updateUIState();
+        renderPreview();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleHeaderUploadClick() {
+      if (activeMainTab === 'collage') {
+        document.getElementById('collageFileInput')?.click();
+      } else if (activeMainTab === 'showcase') {
+        document.getElementById('showcasePhotoInput')?.click();
+      } else {
+        document.getElementById('fileInput')?.click();
+      }
+    }
+
+    // =========================================================================
+    // SHOWCASE / MATTE FRAME STATE & ENGINE (v6.2 - MAX 3 FOTO)
+    // =========================================================================
+    const STORAGE_KEY_PNG = 'sideofiman_custom_wm_png_v1';
+    const MAX_SHOWCASE_PHOTOS = 10;
+
+    const showcaseState = {
+      ratio: '9:16',
+      imgRatio: 'auto',
+      layout: 'auto',
+      photos: [],
+      activeSlot: 0,
+      rotation: 0,
+      scale: 92,
+      posY: 48,
+      gap: 24,
+      bgMode: 'solid',
+      bgColor: '#3B0B0B',
+      bgItem: null,
+      borderSize: 5,
+      borderColor: '#000000',
+      wmEnabled: true,
+      wmMode: 'text',
+      wmText: 'COPYRIGHT©SIDEOFIMAN. ALL RIGHTS RESERVED',
+      wmColor: '#FFFFFF',
+      wmGap: 34,
+      wmSize: 22,
+      wmOpacity: 90,
+      wmPngDataUrl: localStorage.getItem(STORAGE_KEY_PNG) || null,
+      wmPngImg: null,
+    };
+
+    const showcaseCanvas = document.getElementById('showcaseCanvas');
+    let showcaseRafId = null;
+    let lastShowcaseRects = [];
+    if (showcaseState.wmPngDataUrl) {
+      const savedImg = new Image();
+      savedImg.onload = () => {
+        showcaseState.wmPngImg = savedImg;
+        if (activeMainTab === 'showcase') {
+          updateShowcaseUI();
+          renderShowcase();
+        }
+      };
+      savedImg.src = showcaseState.wmPngDataUrl;
+    }
+
+    function setShowcaseRatio(r) {
+      if (!RATIO_PRESETS[r]) return;
+      showcaseState.ratio = r;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function setShowcaseImgRatio(r) {
+      showcaseState.imgRatio = r;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function setShowcaseLayout(layout) {
+      showcaseState.layout = layout;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function setShowcaseRotation(deg) {
+      showcaseState.rotation = deg;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function setShowcaseBgMode(mode) {
+      showcaseState.bgMode = mode;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function setShowcaseBgColor(hex) {
+      const upper = hex.toUpperCase();
+      showcaseState.bgColor = upper;
+      const inp = document.getElementById('inputShowcaseBgColor');
+      const val = document.getElementById('valShowcaseBgColor');
+      if (inp) inp.value = upper;
+      if (val) val.textContent = upper;
+      renderShowcase();
+    }
+
+    function clearShowcaseBg() {
+      if (showcaseState.bgItem) {
+        revokePhotoUrl(showcaseState.bgItem);
+        showcaseState.bgItem = null;
+      }
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function setShowcaseBorderColor(hex) {
+      const upper = hex.toUpperCase();
+      showcaseState.borderColor = upper;
+      const inp = document.getElementById('inputShowcaseBorderColor');
+      const val = document.getElementById('valShowcaseBorderColor');
+      if (inp) inp.value = upper;
+      if (val) val.textContent = upper;
+      renderShowcase();
+    }
+
+    function setShowcaseWmMode(mode) {
+      showcaseState.wmMode = mode;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function setShowcaseWmTextColor(color) {
+      showcaseState.wmColor = color.toUpperCase();
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function clearShowcaseWmPng() {
+      showcaseState.wmPngDataUrl = null;
+      showcaseState.wmPngImg = null;
+      try { localStorage.removeItem(STORAGE_KEY_PNG); } catch (_) {}
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function removeShowcasePhoto(idx) {
+      if (idx < 0 || idx >= showcaseState.photos.length) return;
+      const [removed] = showcaseState.photos.splice(idx, 1);
+      revokePhotoUrl(removed);
+      if (showcaseState.activeSlot >= showcaseState.photos.length) {
+        showcaseState.activeSlot = Math.max(0, showcaseState.photos.length - 1);
+      }
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function selectShowcaseSlot(idx) {
+      if (idx < 0 || idx >= showcaseState.photos.length) return;
+      showcaseState.activeSlot = idx;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function moveShowcasePhoto(dir) {
+      const i = showcaseState.activeSlot;
+      const t = i + dir;
+      if (i < 0 || i >= showcaseState.photos.length || t < 0 || t >= showcaseState.photos.length) return;
+      [showcaseState.photos[i], showcaseState.photos[t]] = [showcaseState.photos[t], showcaseState.photos[i]];
+      showcaseState.activeSlot = t;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function resetShowcaseSlot() {
+      const p = showcaseState.photos[showcaseState.activeSlot];
+      if (!p) return;
+      p.zoom = 100;
+      p.offsetX = 0;
+      p.offsetY = 0;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function clearShowcasePhoto() {
+      showcaseState.photos.forEach(revokePhotoUrl);
+      showcaseState.photos = [];
+      showcaseState.activeSlot = 0;
+      updateShowcaseUI();
+      renderShowcase();
+    }
+
+    function updateShowcaseUI() {
+      const preset = getRatioPreset(showcaseState.ratio);
+      const resLabel = document.getElementById('showcaseResLabel');
+      if (resLabel) resLabel.textContent = `${preset.w} × ${preset.h} px (${preset.label})`;
+
+      const fn = document.getElementById('showcaseFileName');
+      if (fn) {
+        if (showcaseState.photos.length === 0) fn.textContent = 'Belum ada foto utama';
+        else if (showcaseState.photos.length === 1) fn.textContent = showcaseState.photos[0].name;
+        else fn.textContent = `${showcaseState.photos.length} foto ditampilkan`;
+      }
+
+      const countEl = document.getElementById('showcasePhotoCount');
+      if (countEl) countEl.textContent = showcaseState.photos.length;
+
+      const listEl = document.getElementById('showcasePhotoList');
+      if (listEl) {
+        if (showcaseState.photos.length === 0) {
+          listEl.innerHTML = '<p class="text-[11px] text-zinc-500 py-2">Belum ada foto. Klik "Upload Foto" atau "Tambah Foto" (maks. 10 foto).</p>';
+        } else {
+          listEl.innerHTML = '';
+          showcaseState.photos.forEach((p, idx) => {
+            const isSelected = idx === showcaseState.activeSlot;
+            const wrap = document.createElement('div');
+            wrap.onclick = () => selectShowcaseSlot(idx);
+            wrap.className = `relative shrink-0 w-14 h-20 rounded-lg overflow-hidden border-2 bg-black cursor-pointer transition ${isSelected ? 'border-studio-accent ring-2 ring-studio-accent/30' : 'border-studio-border opacity-75 hover:opacity-100'}`;
+            wrap.innerHTML = `
+              <img src="${p.thumbSrc || p.objectUrl}" alt="${p.name}" class="w-full h-full object-cover" />
+              <span class="absolute bottom-0.5 left-0.5 px-1 rounded bg-black/75 text-[9px] text-white font-medium">${idx + 1}</span>
+              <button type="button" onclick="event.stopPropagation(); removeShowcasePhoto(${idx})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/80 text-zinc-300 hover:text-red-400 flex items-center justify-center text-[10px] leading-none cursor-pointer" title="Hapus foto">×</button>
+            `;
+            listEl.appendChild(wrap);
+          });
+        }
+      }
+
+      // Sync UI Zoom / X / Y per slot Showcase
+      const activeShowPhoto = showcaseState.photos[showcaseState.activeSlot];
+      const slotNumEl = document.getElementById('showcaseSelectedSlotNum');
+      if (slotNumEl) slotNumEl.textContent = activeShowPhoto ? `Slot ${showcaseState.activeSlot + 1}` : '—';
+      const sZoom = document.getElementById('sliderShowcaseSlotZoom');
+      const vZoom = document.getElementById('valShowcaseSlotZoom');
+      const sX = document.getElementById('sliderShowcaseSlotX');
+      const vX = document.getElementById('valShowcaseSlotX');
+      const sY = document.getElementById('sliderShowcaseSlotY');
+      const vY = document.getElementById('valShowcaseSlotY');
+      if (sZoom) sZoom.value = activeShowPhoto ? (activeShowPhoto.zoom ?? 100) : 100;
+      if (vZoom) vZoom.textContent = `${activeShowPhoto ? (activeShowPhoto.zoom ?? 100) : 100}%`;
+      if (sX) sX.value = activeShowPhoto ? (activeShowPhoto.offsetX ?? 0) : 0;
+      if (vX) vX.textContent = `${activeShowPhoto ? (activeShowPhoto.offsetX ?? 0) : 0}%`;
+      if (sY) sY.value = activeShowPhoto ? (activeShowPhoto.offsetY ?? 0) : 0;
+      if (vY) vY.textContent = `${activeShowPhoto ? (activeShowPhoto.offsetY ?? 0) : 0}%`;
+
+      document.querySelectorAll('.sratio-btn').forEach((btn) => {
+        const active = btn.dataset.sratio === showcaseState.ratio;
+        btn.className = active
+          ? 'sratio-btn py-1.5 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
+          : 'sratio-btn py-1.5 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
+      });
+
+      document.querySelectorAll('.siratio-btn').forEach((btn) => {
+        const active = btn.dataset.siratio === showcaseState.imgRatio;
+        btn.className = active
+          ? 'siratio-btn py-1.5 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
+          : 'siratio-btn py-1.5 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
+      });
+
+      document.querySelectorAll('.slayout-btn').forEach((btn) => {
+        const active = btn.dataset.slayout === showcaseState.layout;
+        const spanClass = btn.dataset.slayout === 'auto' ? 'col-span-2 ' : '';
+        btn.className = active
+          ? `slayout-btn ${spanClass}py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer`
+          : `slayout-btn ${spanClass}py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer`;
+      });
+
+      document.querySelectorAll('.srot-btn').forEach((btn) => {
+        const active = Number(btn.dataset.srot) === showcaseState.rotation;
+        btn.className = active
+          ? 'srot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
+          : 'srot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
+      });
+
+      const isSolid = showcaseState.bgMode === 'solid';
+      const btnBgSolid = document.getElementById('btnShowcaseBgSolid');
+      const btnBgImg = document.getElementById('btnShowcaseBgImage');
+      if (btnBgSolid) {
+        btnBgSolid.className = isSolid
+          ? 'py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white cursor-pointer'
+          : 'py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200 cursor-pointer';
+      }
+      if (btnBgImg) {
+        btnBgImg.className = !isSolid
+          ? 'py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white cursor-pointer'
+          : 'py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200 cursor-pointer';
+      }
+      document.getElementById('showcaseBgSolidOpts')?.classList.toggle('hidden', !isSolid);
+      const bgImgOpts = document.getElementById('showcaseBgImageOpts');
+      if (bgImgOpts) {
+        bgImgOpts.classList.toggle('hidden', isSolid);
+        bgImgOpts.classList.toggle('flex', !isSolid);
+      }
+
+      const bgBtnLabel = document.getElementById('showcaseBgBtnLabel');
+      const btnClearBg = document.getElementById('btnClearShowcaseBg');
+      if (bgBtnLabel) bgBtnLabel.textContent = showcaseState.bgItem ? 'Ganti Gambar Background' : 'Upload Gambar Background';
+      if (btnClearBg) btnClearBg.classList.toggle('hidden', !showcaseState.bgItem);
+
+      const isWmText = showcaseState.wmMode === 'text';
+      const btnWmText = document.getElementById('btnShowcaseWmText');
+      const btnWmPng = document.getElementById('btnShowcaseWmPng');
+      if (btnWmText) {
+        btnWmText.className = isWmText
+          ? 'py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white cursor-pointer'
+          : 'py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200 cursor-pointer';
+      }
+      if (btnWmPng) {
+        btnWmPng.className = !isWmText
+          ? 'py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white cursor-pointer'
+          : 'py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200 cursor-pointer';
+      }
+      document.getElementById('showcaseWmTextOpts')?.classList.toggle('hidden', !isWmText);
+      document.getElementById('showcaseWmPngOpts')?.classList.toggle('hidden', isWmText);
+
+      const btnSW = document.getElementById('btnShowcaseWmColorWhite');
+      const btnSB = document.getElementById('btnShowcaseWmColorBlack');
+      if (btnSW && btnSB) {
+        const isWhite = (showcaseState.wmColor || '#FFFFFF') !== '#000000';
+        btnSW.className = isWhite
+          ? 'py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer inline-flex items-center justify-center gap-1.5'
+          : 'py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1.5';
+        btnSB.className = !isWhite
+          ? 'py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer inline-flex items-center justify-center gap-1.5'
+          : 'py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1.5';
+      }
+
+      const wmPngBox = document.getElementById('showcaseWmPngPreviewBox');
+      const wmPngImg = document.getElementById('showcaseWmPngPreviewImg');
+      const btnClearWmPng = document.getElementById('btnClearShowcaseWmPng');
+      const wmPngBtnLabel = document.getElementById('showcaseWmPngBtnLabel');
+      if (showcaseState.wmPngDataUrl) {
+        if (wmPngImg) wmPngImg.src = showcaseState.wmPngDataUrl;
+        if (wmPngBox) wmPngBox.classList.remove('hidden');
+        if (btnClearWmPng) btnClearWmPng.classList.remove('hidden');
+        if (wmPngBtnLabel) wmPngBtnLabel.textContent = 'Ganti PNG Watermark';
+      } else {
+        if (wmPngBox) wmPngBox.classList.add('hidden');
+        if (btnClearWmPng) btnClearWmPng.classList.add('hidden');
+        if (wmPngBtnLabel) wmPngBtnLabel.textContent = 'Upload PNG Watermark';
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderShowcaseToCanvas(targetCanvas, scale = 1, usePreview = false) {
+      const { w: baseW, h: baseH } = getCanvasDims(showcaseState.ratio);
+      const cw = Math.round(baseW * scale);
+      const ch = Math.round(baseH * scale);
+      targetCanvas.width = cw;
+      targetCanvas.height = ch;
+      const ctx = targetCanvas.getContext('2d');
+
+      // 1. Background
+      ctx.fillStyle = showcaseState.bgColor || '#3B0B0B';
+      ctx.fillRect(0, 0, cw, ch);
+
+      if (showcaseState.bgMode === 'image' && showcaseState.bgItem && showcaseState.bgItem.img) {
+        const bg = showcaseState.bgItem;
+        const bgImg = usePreview && bg.previewImg ? bg.previewImg : bg.img;
+        const bgW = usePreview && bg.previewW ? bg.previewW : bg.natW;
+        const bgH = usePreview && bg.previewH ? bg.previewH : bg.natH;
+        const bgScale = Math.max(cw / bgW, ch / bgH);
+        const drawW = bgW * bgScale;
+        const drawH = bgH * bgScale;
+        ctx.drawImage(bgImg, (cw - drawW) / 2, (ch - drawH) / 2, drawW, drawH);
+      }
+
+      // 2. Foto Utama (1 - 10 foto) + Border & Gap Even
+      // Jika watermark nonaktif, otomatis pusatkan grup foto di tengah vertikal (ch / 2)
+      const effectiveCenterY = showcaseState.wmEnabled ? ch * (showcaseState.posY / 100) : ch / 2;
+      let frameBottom = effectiveCenterY;
+      if (usePreview) lastShowcaseRects = [];
+      if (showcaseState.photos.length > 0) {
+        const count = showcaseState.photos.length;
+        const borderPx = Math.round(showcaseState.borderSize * scale);
+        const gapPx = count > 1 ? Math.round(showcaseState.gap * scale) : 0;
+        const maxGroupW = cw * (showcaseState.scale / 100);
+        const maxGroupH = ch * (showcaseState.scale / 100);
+        const isRot = showcaseState.rotation === 90 || showcaseState.rotation === 270;
+
+        // Hitung aspect ratio masing-masing foto
+        const items = showcaseState.photos.map((p) => {
+          const pW = usePreview && p.previewW ? p.previewW : p.natW;
+          const pH = usePreview && p.previewH ? p.previewH : p.natH;
+          const effW = isRot ? pH : pW;
+          const effH = isRot ? pW : pH;
+          let aspect = effW / effH;
+          if (showcaseState.imgRatio !== 'auto' && RATIO_PRESETS[showcaseState.imgRatio]) {
+            const rp = RATIO_PRESETS[showcaseState.imgRatio];
+            aspect = rp.w / rp.h;
+          }
+          return { p, pW, pH, effW, effH, aspect };
+        });
+
+        const drawShowcaseBox = (it, idx, x, y, bw, bh) => {
+          if (usePreview) {
+            lastShowcaseRects.push({
+              x: x - borderPx,
+              y: y - borderPx,
+              w: bw + borderPx * 2,
+              h: bh + borderPx * 2,
+            });
+          }
+          if (borderPx > 0) {
+            ctx.fillStyle = showcaseState.borderColor || '#000000';
+            ctx.fillRect(x - borderPx, y - borderPx, bw + borderPx * 2, bh + borderPx * 2);
+          }
+          const pSrc = usePreview && it.p.previewImg ? it.p.previewImg : it.p.img;
+          const slotZoom = (it.p.zoom ?? 100) / 100;
+          const offX = ((it.p.offsetX ?? 0) / 100) * (bw * 0.5);
+          const offY = ((it.p.offsetY ?? 0) / 100) * (bh * 0.5);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x, y, bw, bh);
+          ctx.clip();
+          ctx.translate(x + bw / 2 + offX, y + bh / 2 + offY);
+          ctx.rotate((showcaseState.rotation * Math.PI) / 180);
+          const cover = Math.max(bw / it.effW, bh / it.effH) * slotZoom;
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = usePreview ? 'low' : 'high';
+          ctx.drawImage(pSrc, -(it.pW * cover) / 2, -(it.pH * cover) / 2, it.pW * cover, it.pH * cover);
+          ctx.restore();
+          if (usePreview && count > 1 && idx === showcaseState.activeSlot) {
+            ctx.save();
+            ctx.strokeStyle = '#e8b954';
+            ctx.lineWidth = Math.max(2, 4 * scale);
+            ctx.strokeRect(x - borderPx + 1, y - borderPx + 1, bw + borderPx * 2 - 2, bh + borderPx * 2 - 2);
+            ctx.restore();
+          }
+        };
+
+        const layout = showcaseState.layout || 'auto';
+        let cols = 1, rows = 1;
+        let useGrid = false;
+
+        if (layout !== 'auto' && count > 0) {
+          useGrid = true;
+          if (layout === '2-col') { cols = 2; rows = 1; }
+          else if (layout === '2-row') { cols = 1; rows = 2; }
+          else if (layout === '3-col') { cols = 3; rows = 1; }
+          else if (layout === '3-row') { cols = 1; rows = 3; }
+          else if (layout === 'grid-2x2') { cols = 2; rows = 2; }
+          else if (layout === 'grid-2x3') { cols = 2; rows = 3; }
+          else if (layout === 'grid-3x2') { cols = 3; rows = 2; }
+          else if (layout === 'grid-3x3') { cols = 3; rows = 3; }
+          else if (layout === 'grid-2x5') { cols = 2; rows = 5; }
+          else if (layout === 'grid-5x2') { cols = 5; rows = 2; }
+        } else if (count > 3) {
+          useGrid = true;
+          const isPortraitCanvas = ch >= cw;
+          if (isPortraitCanvas) {
+            cols = count <= 4 ? 2 : (count <= 6 ? 2 : (count <= 9 ? 3 : 2));
+            rows = Math.ceil(count / cols);
+          } else {
+            rows = count <= 4 ? 2 : (count <= 6 ? 2 : (count <= 9 ? 3 : 2));
+            cols = Math.ceil(count / rows);
+          }
+        }
+
+        if (useGrid) {
+          const totalGapX = gapPx * (cols - 1);
+          const totalGapY = gapPx * (rows - 1);
+          const cellOuterW = Math.max(10, (maxGroupW - totalGapX) / cols);
+          const cellOuterH = Math.max(10, (maxGroupH - totalGapY) / rows);
+          const targetAspect = (showcaseState.imgRatio !== 'auto' && RATIO_PRESETS[showcaseState.imgRatio])
+            ? RATIO_PRESETS[showcaseState.imgRatio].w / RATIO_PRESETS[showcaseState.imgRatio].h
+            : items[0].aspect;
+
+          let bw = Math.max(6, cellOuterW - borderPx * 2);
+          let bh = bw / targetAspect;
+          if (bh + borderPx * 2 > cellOuterH) {
+            bh = Math.max(6, cellOuterH - borderPx * 2);
+            bw = bh * targetAspect;
+          }
+
+          const outerW = bw + borderPx * 2;
+          const outerH = bh + borderPx * 2;
+          const groupW = cols * outerW + totalGapX;
+          const groupH = rows * outerH + totalGapY;
+          const startX = cw / 2 - groupW / 2;
+          const startY = effectiveCenterY - groupH / 2;
+
+          for (let i = 0; i < Math.min(count, cols * rows); i++) {
+            const r = Math.floor(i / cols);
+            const c = i % cols;
+            const x = startX + c * (outerW + gapPx) + borderPx;
+            const y = startY + r * (outerH + gapPx) + borderPx;
+            drawShowcaseBox(items[i], i, x, y, bw, bh);
+          }
+          frameBottom = startY + groupH;
+        } else {
+          // Mode otomatis untuk 1–3 foto (tetap mempertahankan proporsi asli tiap foto)
+          const isVertical = ch >= cw;
+          const totalGap = gapPx * (count - 1);
+          let boxes = [];
+          let groupW = 0;
+          let groupH = 0;
+
+          if (isVertical) {
+            const innerW = Math.max(10, maxGroupW - borderPx * 2);
+            boxes = items.map((it) => {
+              const bw = innerW;
+              const bh = bw / it.aspect;
+              return { ...it, bw, bh };
+            });
+            groupW = innerW + borderPx * 2;
+            groupH = boxes.reduce((acc, b) => acc + b.bh + borderPx * 2, 0) + totalGap;
+
+            if (groupH > maxGroupH) {
+              const availForInner = Math.max(10, maxGroupH - totalGap - borderPx * 2 * count);
+              const rawInnerSum = boxes.reduce((acc, b) => acc + b.bh, 0);
+              const shrink = availForInner / rawInnerSum;
+              boxes.forEach((b) => {
+                b.bw *= shrink;
+                b.bh *= shrink;
+              });
+              groupW = boxes[0].bw + borderPx * 2;
+              groupH = boxes.reduce((acc, b) => acc + b.bh + borderPx * 2, 0) + totalGap;
+            }
+
+            let curY = effectiveCenterY - groupH / 2;
+            boxes.forEach((b, idx) => {
+              const x = cw / 2 - b.bw / 2;
+              const y = curY + borderPx;
+              drawShowcaseBox(b, idx, x, y, b.bw, b.bh);
+              curY += b.bh + borderPx * 2 + gapPx;
+            });
+            frameBottom = curY - gapPx;
+          } else {
+            const innerH = Math.max(10, maxGroupH - borderPx * 2);
+            boxes = items.map((it) => {
+              const bh = innerH;
+              const bw = bh * it.aspect;
+              return { ...it, bw, bh };
+            });
+            groupH = innerH + borderPx * 2;
+            groupW = boxes.reduce((acc, b) => acc + b.bw + borderPx * 2, 0) + totalGap;
+
+            if (groupW > maxGroupW) {
+              const availForInner = Math.max(10, maxGroupW - totalGap - borderPx * 2 * count);
+              const rawInnerSum = boxes.reduce((acc, b) => acc + b.bw, 0);
+              const shrink = availForInner / rawInnerSum;
+              boxes.forEach((b) => {
+                b.bw *= shrink;
+                b.bh *= shrink;
+              });
+              groupH = boxes[0].bh + borderPx * 2;
+              groupW = boxes.reduce((acc, b) => acc + b.bw + borderPx * 2, 0) + totalGap;
+            }
+
+            let curX = cw / 2 - groupW / 2;
+            const cy = effectiveCenterY;
+            boxes.forEach((b, idx) => {
+              const x = curX + borderPx;
+              const y = cy - b.bh / 2;
+              drawShowcaseBox(b, idx, x, y, b.bw, b.bh);
+              curX += b.bw + borderPx * 2 + gapPx;
+            });
+            frameBottom = cy + groupH / 2;
+          }
+        }
+      }
+
+      // 3. Watermark
+      if (showcaseState.wmEnabled) {
+        const gap = Math.round(showcaseState.wmGap * scale);
+        const wmY = frameBottom + gap;
+        ctx.save();
+        ctx.globalAlpha = showcaseState.wmOpacity / 100;
+        if (showcaseState.wmMode === 'png' && showcaseState.wmPngImg) {
+          const wImg = showcaseState.wmPngImg;
+          const targetH = Math.round(showcaseState.wmSize * 1.6 * scale);
+          const ratio = (wImg.naturalWidth || wImg.width) / (wImg.naturalHeight || wImg.height || 1);
+          const targetW = targetH * ratio;
+          ctx.drawImage(wImg, cw / 2 - targetW / 2, wmY, targetW, targetH);
+        } else if (showcaseState.wmText && showcaseState.wmText.trim() !== '') {
+          const fontSize = Math.round(showcaseState.wmSize * scale);
+          const isBlack = showcaseState.wmColor === '#000000';
+          ctx.font = `500 ${fontSize}px "Barlow Condensed", "Inter", sans-serif`;
+          ctx.fillStyle = isBlack ? '#000000' : '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.shadowColor = isBlack ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.6)';
+          ctx.shadowBlur = Math.max(2, fontSize * 0.18);
+          ctx.fillText(showcaseState.wmText.trim(), cw / 2, wmY);
+        }
+        ctx.restore();
+      }
+    }
+
+    function renderShowcase() {
+      if (showcaseRafId) cancelAnimationFrame(showcaseRafId);
+      showcaseRafId = requestAnimationFrame(() => {
+        showcaseRafId = null;
+        renderShowcaseToCanvas(showcaseCanvas, PREVIEW_SCALE, true);
+      });
+    }
+
+    function downloadShowcase() {
+      const scale = Number(document.getElementById('showcaseExportScale')?.value) || 1;
+      const mimeType = document.getElementById('showcaseExportFormat')?.value || 'image/jpeg';
+      const quality = mimeType === 'image/jpeg' ? 0.92 : undefined;
+      const off = document.createElement('canvas');
+      renderShowcaseToCanvas(off, scale, false);
+      off.toBlob((blob) => {
+        if (!blob) return showToast('Gagal mengekspor showcase.', 'error');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sideofiman_showcase_${showcaseState.ratio.replace(':', 'x')}_${scale}x.${getExportExtension(mimeType)}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Showcase berhasil didownload (${scale}x)!`, 'success');
+      }, mimeType, quality);
+    }
+
+    function setupShowcaseListeners() {
+      showcaseCanvas?.addEventListener('click', (e) => {
+        if (!lastShowcaseRects.length) return;
+        const rect = showcaseCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * showcaseCanvas.width;
+        const cy = ((e.clientY - rect.top) / rect.height) * showcaseCanvas.height;
+        const hitIdx = lastShowcaseRects.findIndex(r => cx >= r.x && cx <= r.x + r.w && cy >= r.y && cy <= r.y + r.h);
+        if (hitIdx !== -1) {
+          selectShowcaseSlot(hitIdx);
+        }
+      });
+
+      document.getElementById('showcasePhotoInput')?.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+        if (!files.length) return;
+        const remaining = MAX_SHOWCASE_PHOTOS - showcaseState.photos.length;
+        if (remaining <= 0) {
+          showToast(`Maksimal ${MAX_SHOWCASE_PHOTOS} foto untuk Showcase.`, 'error');
+          e.target.value = '';
+          return;
+        }
+        const toLoad = files.slice(0, remaining);
+        if (files.length > remaining) {
+          showToast(`Maksimal ${MAX_SHOWCASE_PHOTOS} foto. Hanya ${remaining} foto pertama ditambahkan.`, 'info');
+        }
+        let loaded = 0;
+        toLoad.forEach((file) => {
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            const proxy = createPreviewProxy(img);
+            showcaseState.photos.push({
+              name: file.name,
+              objectUrl,
+              thumbSrc: proxy.thumbSrc,
+              img,
+              natW: img.naturalWidth,
+              natH: img.naturalHeight,
+              previewImg: proxy.img,
+              previewW: proxy.w,
+              previewH: proxy.h,
+              zoom: 100,
+              offsetX: 0,
+              offsetY: 0,
+            });
+            loaded++;
+            if (loaded === toLoad.length) {
+              updateShowcaseUI();
+              renderShowcase();
+              showToast(`${toLoad.length} foto ditambahkan ke Showcase.`, 'success');
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            loaded++;
+            if (loaded === toLoad.length) {
+              updateShowcaseUI();
+              renderShowcase();
+            }
+          };
+          img.src = objectUrl;
+        });
+        e.target.value = '';
+      });
+
+      document.getElementById('showcaseBgInput')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          if (showcaseState.bgItem) revokePhotoUrl(showcaseState.bgItem);
+          const proxy = createPreviewProxy(img);
+          showcaseState.bgItem = {
+            name: file.name,
+            objectUrl,
+            img,
+            natW: img.naturalWidth,
+            natH: img.naturalHeight,
+            previewImg: proxy.img,
+            previewW: proxy.w,
+            previewH: proxy.h,
+          };
+          showcaseState.bgMode = 'image';
+          updateShowcaseUI();
+          renderShowcase();
+          showToast('Background Showcase berhasil dimuat.', 'success');
+        };
+        img.src = objectUrl;
+        e.target.value = '';
+      });
+
+      document.getElementById('showcaseWmPngInput')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          const img = new Image();
+          img.onload = () => {
+            showcaseState.wmPngDataUrl = dataUrl;
+            showcaseState.wmPngImg = img;
+            showcaseState.wmMode = 'png';
+            try { localStorage.setItem(STORAGE_KEY_PNG, dataUrl); } catch (_) {}
+            updateShowcaseUI();
+            renderShowcase();
+            showToast('PNG Watermark berhasil disimpan.', 'success');
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('sliderShowcaseScale')?.addEventListener('input', (e) => {
+        showcaseState.scale = Number(e.target.value);
+        document.getElementById('valShowcaseScale').textContent = `${showcaseState.scale}%`;
+        renderShowcase();
+      });
+      document.getElementById('sliderShowcasePosY')?.addEventListener('input', (e) => {
+        showcaseState.posY = Number(e.target.value);
+        document.getElementById('valShowcasePosY').textContent = `${showcaseState.posY}%`;
+        renderShowcase();
+      });
+      document.getElementById('sliderShowcaseGap')?.addEventListener('input', (e) => {
+        showcaseState.gap = Number(e.target.value);
+        document.getElementById('valShowcaseGap').textContent = `${showcaseState.gap} px`;
+        renderShowcase();
+      });
+      document.getElementById('sliderShowcaseSlotZoom')?.addEventListener('input', (e) => {
+        const p = showcaseState.photos[showcaseState.activeSlot];
+        if (!p) return;
+        p.zoom = Number(e.target.value);
+        document.getElementById('valShowcaseSlotZoom').textContent = `${p.zoom}%`;
+        renderShowcase();
+      });
+      document.getElementById('sliderShowcaseSlotX')?.addEventListener('input', (e) => {
+        const p = showcaseState.photos[showcaseState.activeSlot];
+        if (!p) return;
+        p.offsetX = Number(e.target.value);
+        document.getElementById('valShowcaseSlotX').textContent = `${p.offsetX}%`;
+        renderShowcase();
+      });
+      document.getElementById('sliderShowcaseSlotY')?.addEventListener('input', (e) => {
+        const p = showcaseState.photos[showcaseState.activeSlot];
+        if (!p) return;
+        p.offsetY = Number(e.target.value);
+        document.getElementById('valShowcaseSlotY').textContent = `${p.offsetY}%`;
+        renderShowcase();
+      });
+      document.getElementById('inputShowcaseBgColor')?.addEventListener('input', (e) => setShowcaseBgColor(e.target.value));
+      document.getElementById('sliderShowcaseBorderSize')?.addEventListener('input', (e) => {
+        showcaseState.borderSize = Number(e.target.value);
+        document.getElementById('valShowcaseBorderSize').textContent = `${showcaseState.borderSize} px`;
+        renderShowcase();
+      });
+      document.getElementById('inputShowcaseBorderColor')?.addEventListener('input', (e) => setShowcaseBorderColor(e.target.value));
+      document.getElementById('toggleShowcaseWm')?.addEventListener('change', (e) => {
+        showcaseState.wmEnabled = e.target.checked;
+        renderShowcase();
+      });
+      document.getElementById('showcaseWmText')?.addEventListener('input', (e) => {
+        showcaseState.wmText = e.target.value;
+        renderShowcase();
+      });
+      document.getElementById('sliderShowcaseWmGap')?.addEventListener('input', (e) => {
+        showcaseState.wmGap = Number(e.target.value);
+        document.getElementById('valShowcaseWmGap').textContent = `${showcaseState.wmGap}`;
+        renderShowcase();
+      });
+      document.getElementById('sliderShowcaseWmSize')?.addEventListener('input', (e) => {
+        showcaseState.wmSize = Number(e.target.value);
+        document.getElementById('valShowcaseWmSize').textContent = `${showcaseState.wmSize}`;
+        renderShowcase();
+      });
+      document.getElementById('sliderShowcaseWmOpacity')?.addEventListener('input', (e) => {
+        showcaseState.wmOpacity = Number(e.target.value);
+        document.getElementById('valShowcaseWmOpacity').textContent = `${showcaseState.wmOpacity}%`;
+        renderShowcase();
+      });
+    }
+
+    // =========================================================================
+    // COLLAGE STATE & ENGINE (v5.4 EXACT + v6.3 MAX 10 FOTO)
+    // =========================================================================
+    const MAX_COLLAGE_PHOTOS = 10;
     const collageState = {
       ratio: '9:16',
       layout: '2-col',
@@ -907,150 +2028,7 @@
     };
 
     const collageCanvas = document.getElementById('collageCanvas');
-    const collageCtx = collageCanvas.getContext('2d');
-
-    function switchMainTab(tab) {
-      currentMainTab = tab;
-      const wmView = document.getElementById('watermarkerView');
-      const colView = document.getElementById('collageView');
-      const btnWm = document.getElementById('mainTabWatermarker');
-      const btnCol = document.getElementById('mainTabCollage');
-      const desktopRatio = document.getElementById('desktopRatioTabs');
-
-      const activeClass = 'px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition bg-studio-card text-white shadow-sm cursor-pointer flex items-center gap-1.5';
-      const inactiveClass = 'px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition text-zinc-400 hover:text-zinc-200 cursor-pointer flex items-center gap-1.5';
-
-      if (tab === 'collage') {
-        wmView.classList.add('hidden');
-        colView.classList.remove('hidden');
-        btnWm.className = inactiveClass;
-        btnCol.className = activeClass;
-        if (desktopRatio) desktopRatio.classList.add('hidden');
-        updateCollageUI();
-        renderCollage();
-      } else {
-        colView.classList.add('hidden');
-        wmView.classList.remove('hidden');
-        btnWm.className = activeClass;
-        btnCol.className = inactiveClass;
-        if (desktopRatio) desktopRatio.classList.remove('hidden');
-        updateUIState();
-        renderPreview();
-      }
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function handleHeaderUploadClick() {
-      if (currentMainTab === 'collage') {
-        document.getElementById('collageFileInput').click();
-      } else {
-        document.getElementById('fileInput').click();
-      }
-    }
-
-    function computeAutoRotation(isLandscape, ratioKey, autoRotateEnabled) {
-      if (!autoRotateEnabled) return 0;
-      const targetIsPortrait = getRatioPreset(ratioKey).isPortrait;
-      if (isLandscape && targetIsPortrait) return 90;
-      if (!isLandscape && !targetIsPortrait) return 90;
-      return 0;
-    }
-
-    function setRatio(ratioKey) {
-      if (!RATIO_PRESETS[ratioKey]) return;
-      const photo = getActivePhoto();
-      if (state.applyAll.ratio || !photo) {
-        state.ratio = ratioKey;
-        state.photos.forEach(p => {
-          p.ratio = ratioKey;
-          p.rotation = computeAutoRotation(p.isLandscape, p.ratio, p.autoRotate);
-        });
-      } else {
-        photo.ratio = ratioKey;
-        photo.rotation = computeAutoRotation(photo.isLandscape, photo.ratio, photo.autoRotate);
-      }
-      updateUIState();
-      renderPreview();
-    }
-
-    function getExportExtension(mimeType) {
-      return mimeType === 'image/png' ? 'png' : 'jpg';
-    }
-
-    function downloadCurrent() {
-      const photo = getActivePhoto();
-      if (!photo) return;
-      const scale = Number(document.getElementById('exportScale').value) || 1;
-      const mimeType = document.getElementById('exportFormat').value;
-      const quality = mimeType === 'image/jpeg' ? 0.92 : undefined;
-
-      const offCanvas = document.createElement('canvas');
-      renderPhotoToCanvas(photo, offCanvas, scale, false);
-
-      offCanvas.toBlob((blob) => {
-        if (!blob) {
-          showToast('Gagal mengekspor foto.', 'error');
-          return;
-        }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const baseName = photo.name.replace(/\.[^/.]+$/, '');
-        const ratioTag = photo.ratio.replace(':', 'x');
-        const scaleTag = scale > 1 ? `_${scale}x` : '';
-        const ext = getExportExtension(mimeType);
-        a.href = url;
-        a.download = `${baseName}_sideofiman_${ratioTag}${scaleTag}.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast(`Foto berhasil didownload (${scale}x)!`, 'success');
-      }, mimeType, quality);
-    }
-
-    async function downloadAllZip() {
-      if (!state.photos.length) return;
-      const scale = Number(document.getElementById('exportScale').value) || 1;
-      const mimeType = document.getElementById('exportFormat').value;
-      const quality = mimeType === 'image/jpeg' ? 0.92 : undefined;
-      const ext = getExportExtension(mimeType);
-      const scaleTag = scale > 1 ? `_${scale}x` : '';
-
-      const btn = document.getElementById('btnDownloadAll');
-      btn.disabled = true;
-      showToast(`Menyiapkan ZIP (${state.photos.length} foto, ${scale}x)...`, 'info');
-
-      try {
-        const zip = new JSZip();
-        const offCanvas = document.createElement('canvas');
-
-        for (let i = 0; i < state.photos.length; i++) {
-          const p = state.photos[i];
-          renderPhotoToCanvas(p, offCanvas, scale, false);
-          const blob = await new Promise(resolve => offCanvas.toBlob(resolve, mimeType, quality));
-          if (blob) {
-            const baseName = p.name.replace(/\.[^/.]+$/, '');
-            const ratioTag = p.ratio.replace(':', 'x');
-            zip.file(`${String(i + 1).padStart(2, '0')}_${baseName}_sideofiman_${ratioTag}${scaleTag}.${ext}`, blob);
-          }
-        }
-
-        const zipBlob = await zip.generateAsync({ type: 'blob' });
-        const url = URL.createObjectURL(zipBlob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `sideofiman_batch_${state.photos.length}foto${scaleTag}.zip`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('ZIP berhasil didownload!', 'success');
-      } catch (err) {
-        showToast('Gagal membuat file ZIP.', 'error');
-      } finally {
-        btn.disabled = false;
-      }
-    }
+    let collageRafId = null;
 
     function getCollageSlotRects(cw, ch, layout, gap, border) {
       const innerW = Math.max(10, cw - border * 2);
@@ -1064,849 +2042,25 @@
       else if (layout === 'grid-2x3') { cols = 2; rows = 3; }
       else if (layout === 'grid-3x2') { cols = 3; rows = 2; }
       else if (layout === 'grid-3x3') { cols = 3; rows = 3; }
-
+      else if (layout === 'grid-2x5') { cols = 2; rows = 5; }
+      else if (layout === 'grid-5x2') { cols = 5; rows = 2; }
       const cellW = (innerW - gap * (cols - 1)) / cols;
       const cellH = (innerH - gap * (rows - 1)) / rows;
       const rects = [];
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          rects.push({
-            x: border + c * (cellW + gap),
-            y: border + r * (cellH + gap),
-            w: cellW,
-            h: cellH,
-          });
+          rects.push({ x: border + c * (cellW + gap), y: border + r * (cellH + gap), w: cellW, h: cellH });
         }
       }
       return rects;
     }
 
-    function setupCollageListeners() {
-      const colInput = document.getElementById('collageFileInput');
-      colInput.addEventListener('change', (e) => {
-        if (e.target.files?.length) {
-          handleCollageFiles(e.target.files);
-          e.target.value = '';
-        }
-      });
-
-      collageCanvas.addEventListener('click', (e) => {
-        const rect = collageCanvas.getBoundingClientRect();
-        const cx = ((e.clientX - rect.left) / rect.width) * collageCanvas.width;
-        const cy = ((e.clientY - rect.top) / rect.height) * collageCanvas.height;
-        const gap = Math.round(collageState.gap * PREVIEW_SCALE);
-        const border = Math.round(collageState.border * PREVIEW_SCALE);
-        const slots = getCollageSlotRects(collageCanvas.width, collageCanvas.height, collageState.layout, gap, border);
-        const hitIdx = slots.findIndex(s => cx >= s.x && cx <= s.x + s.w && cy >= s.y && cy <= s.y + s.h);
-        if (hitIdx !== -1) {
-          selectCollageSlot(hitIdx);
-        }
-      });
-
-      document.getElementById('sliderCollageZoom').addEventListener('input', (e) => {
-        const item = collageState.items[collageState.activeSlot];
-        if (!item) return;
-        item.zoom = Number(e.target.value);
-        document.getElementById('valCollageZoom').textContent = `${item.zoom}%`;
-        renderCollage();
-      });
-
-      document.getElementById('sliderCollageOffsetX').addEventListener('input', (e) => {
-        const item = collageState.items[collageState.activeSlot];
-        if (!item) return;
-        item.offsetX = Number(e.target.value);
-        document.getElementById('valCollageOffsetX').textContent = `${item.offsetX}%`;
-        renderCollage();
-      });
-
-      document.getElementById('sliderCollageOffsetY').addEventListener('input', (e) => {
-        const item = collageState.items[collageState.activeSlot];
-        if (!item) return;
-        item.offsetY = Number(e.target.value);
-        document.getElementById('valCollageOffsetY').textContent = `${item.offsetY}%`;
-        renderCollage();
-      });
-
-      document.getElementById('sliderCollageGap').addEventListener('input', (e) => {
-        collageState.gap = Number(e.target.value);
-        document.getElementById('valCollageGap').textContent = `${collageState.gap} px`;
-        renderCollage();
-      });
-
-      document.getElementById('sliderCollageBorder').addEventListener('input', (e) => {
-        collageState.border = Number(e.target.value);
-        document.getElementById('valCollageBorder').textContent = `${collageState.border} px`;
-        renderCollage();
-      });
-
-      document.getElementById('inputCollageBorderColor').addEventListener('input', (e) => {
-        setCollageBorderColor(e.target.value);
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      if (state.watermark.pngDataUrl) {
-        loadSavedPng(state.watermark.pngDataUrl, false);
-      }
-      setupEventListeners();
-      updateRatioButtons();
-      renderPreview();
-      setupCollageListeners();
-      updateCollageUI();
-      renderCollage();
-      if (window.lucide) lucide.createIcons();
-    });
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      const colors = {
-        info: 'bg-studio-panel border-studio-border text-zinc-100',
-        success: 'bg-emerald-950/90 border-emerald-700/60 text-emerald-200',
-        error: 'bg-red-950/90 border-red-700/60 text-red-200'
-      };
-      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 translate-y-1 opacity-0 ${colors[type] || colors.info}`;
-      el.textContent = message;
-      container.appendChild(el);
-      requestAnimationFrame(() => {
-        el.classList.remove('translate-y-1', 'opacity-0');
-      });
-      setTimeout(() => {
-        el.classList.add('opacity-0', '-translate-y-1');
-        setTimeout(() => el.remove(), 300);
-      }, 2800);
-    }
-
-    // =========================================================================
-    // EVENT LISTENERS
-    // =========================================================================
-    function setupEventListeners() {
-      const fileInput = document.getElementById('fileInput');
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files?.length) {
-          handleFiles(e.target.files);
-          e.target.value = '';
-        }
-      });
-
-      // Drag & Drop di DropZone
-      const dropZone = document.getElementById('dropZone');
-      const dragOverlay = document.getElementById('dragOverlay');
-
-      ['dragenter', 'dragover'].forEach(evt => {
-        dropZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          dragOverlay.classList.remove('hidden');
-        });
-      });
-
-      ['dragleave', 'drop'].forEach(evt => {
-        dropZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          if (evt === 'drop' || !dropZone.contains(e.relatedTarget)) {
-            dragOverlay.classList.add('hidden');
-          }
-        });
-      });
-
-      dropZone.addEventListener('drop', (e) => {
-        const files = e.dataTransfer?.files;
-        if (files?.length) handleFiles(files);
-      });
-
-      // Sliders Foto
-      document.getElementById('sliderZoom').addEventListener('input', (e) => {
-        const photo = getActivePhoto();
-        if (!photo) return;
-        const val = Number(e.target.value);
-        photo.zoom = val;
-        if (state.applyAll.framing) {
-          state.photos.forEach(p => { p.zoom = val; });
-        }
-        document.getElementById('valZoom').textContent = `${val}%`;
-        renderPreview();
-      });
-
-      document.getElementById('sliderOffsetX').addEventListener('input', (e) => {
-        const photo = getActivePhoto();
-        if (!photo) return;
-        const val = Number(e.target.value);
-        photo.offsetX = val;
-        if (state.applyAll.framing) {
-          state.photos.forEach(p => { p.offsetX = val; });
-        }
-        document.getElementById('valOffsetX').textContent = `${val}%`;
-        renderPreview();
-      });
-
-      document.getElementById('sliderOffsetY').addEventListener('input', (e) => {
-        const photo = getActivePhoto();
-        if (!photo) return;
-        const val = Number(e.target.value);
-        photo.offsetY = val;
-        if (state.applyAll.framing) {
-          state.photos.forEach(p => { p.offsetY = val; });
-        }
-        document.getElementById('valOffsetY').textContent = `${val}%`;
-        renderPreview();
-      });
-
-      // Kontrol Framing & Watermark
-      document.getElementById('toggleAutoRotate').addEventListener('change', (e) => {
-        const checked = e.target.checked;
-        const photo = getActivePhoto();
-        if (state.applyAll.framing || !photo) {
-          state.autoRotate = checked;
-          state.photos.forEach(p => {
-            p.autoRotate = checked;
-            p.rotation = computeAutoRotation(p.isLandscape, p.ratio, p.autoRotate);
-          });
-        } else {
-          photo.autoRotate = checked;
-          photo.rotation = computeAutoRotation(photo.isLandscape, photo.ratio, photo.autoRotate);
-        }
-        updateUIState();
-        renderPreview();
-      });
-
-      document.getElementById('toggleWatermark').addEventListener('change', (e) => {
-        const checked = e.target.checked;
-        const wm = getActiveWatermark();
-        wm.enabled = checked;
-        if (state.applyAll.watermark) {
-          state.watermark.enabled = checked;
-          state.photos.forEach(p => { p.watermark.enabled = checked; });
-        }
-        renderPreview();
-      });
-
-      document.getElementById('wmTextInput').addEventListener('input', (e) => {
-        const val = e.target.value;
-        const wm = getActiveWatermark();
-        wm.text = val;
-        if (state.applyAll.watermark || !getActivePhoto()) {
-          state.watermark.text = val;
-          state.photos.forEach(p => { p.watermark.text = val; });
-        }
-        try {
-          localStorage.setItem(STORAGE_KEY_TEXT, val);
-        } catch (_) {}
-        renderPreview();
-      });
-
-      document.getElementById('wmPngInput').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const dataUrl = ev.target.result;
-          try {
-            localStorage.setItem(STORAGE_KEY_PNG, dataUrl);
-          } catch (_) {
-            showToast('Ukuran PNG terlalu besar untuk disimpan di browser, tetap bisa dipakai sesi ini.', 'info');
-          }
-          loadSavedPng(dataUrl, true);
-          setWmMode('png');
-          showToast('Watermark PNG berhasil dimuat!', 'success');
-        };
-        reader.readAsDataURL(file);
-        e.target.value = '';
-      });
-
-      document.getElementById('sliderWmX').addEventListener('input', (e) => {
-        const val = Number(e.target.value);
-        const wm = getActiveWatermark();
-        wm.x = val;
-        if (state.applyAll.watermark) {
-          state.watermark.x = val;
-          state.photos.forEach(p => { p.watermark.x = val; });
-        }
-        document.getElementById('valWmX').textContent = `${val}%`;
-        renderPreview();
-      });
-
-      document.getElementById('sliderWmY').addEventListener('input', (e) => {
-        const val = Number(e.target.value);
-        const wm = getActiveWatermark();
-        wm.y = val;
-        if (state.applyAll.watermark) {
-          state.watermark.y = val;
-          state.photos.forEach(p => { p.watermark.y = val; });
-        }
-        document.getElementById('valWmY').textContent = `${val}%`;
-        renderPreview();
-      });
-
-      document.getElementById('sliderWmSize').addEventListener('input', (e) => {
-        const val = Number(e.target.value);
-        const wm = getActiveWatermark();
-        wm.size = val;
-        if (state.applyAll.watermark) {
-          state.watermark.size = val;
-          state.photos.forEach(p => { p.watermark.size = val; });
-        }
-        document.getElementById('valWmSize').textContent = `${val}`;
-        renderPreview();
-      });
-
-      document.getElementById('sliderWmOpacity').addEventListener('input', (e) => {
-        const val = Number(e.target.value);
-        const wm = getActiveWatermark();
-        wm.opacity = val;
-        if (state.applyAll.watermark) {
-          state.watermark.opacity = val;
-          state.photos.forEach(p => { p.watermark.opacity = val; });
-        }
-        document.getElementById('valWmOpacity').textContent = `${val}%`;
-        renderPreview();
-      });
-
-      // Kontrol Border / Bingkai
-      document.getElementById('sliderBorderSize').addEventListener('input', (e) => {
-        const val = Number(e.target.value);
-        const b = getActiveBorder();
-        b.size = val;
-        if (state.applyAll.border || !getActivePhoto()) {
-          state.border.size = val;
-          state.photos.forEach(p => { p.border.size = val; });
-        }
-        document.getElementById('valBorderSize').textContent = `${val} px`;
-        renderPreview();
-      });
-
-      document.getElementById('inputBorderColor').addEventListener('input', (e) => {
-        setBorderColor(e.target.value);
-      });
-    }
-
-    function setBorderColor(hex) {
-      const upperHex = hex.toUpperCase();
-      const b = getActiveBorder();
-      b.color = upperHex;
-      if (state.applyAll.border || !getActivePhoto()) {
-        state.border.color = upperHex;
-        state.photos.forEach(p => { p.border.color = upperHex; });
-      }
-      document.getElementById('inputBorderColor').value = upperHex;
-      document.getElementById('valBorderColor').textContent = upperHex;
-      renderPreview();
-    }
-
-    function syncBorderUI(b) {
-      const border = b || state.border;
-      document.getElementById('sliderBorderSize').value = border.size;
-      document.getElementById('valBorderSize').textContent = `${border.size} px`;
-      document.getElementById('inputBorderColor').value = border.color;
-      document.getElementById('valBorderColor').textContent = border.color.toUpperCase();
-    }
-
-    function loadSavedPng(dataUrl, applyToActive = false) {
-      const img = new Image();
-      img.onload = () => {
-        state.watermark.pngDataUrl = dataUrl;
-        state.watermark.pngImg = img;
-
-        if (applyToActive) {
-          const photo = getActivePhoto();
-          if (photo) {
-            photo.watermark.pngDataUrl = dataUrl;
-            photo.watermark.pngImg = img;
-          }
-          if (state.applyAll.watermark) {
-            state.photos.forEach(p => {
-              p.watermark.pngDataUrl = dataUrl;
-              p.watermark.pngImg = img;
-            });
-          }
-        }
-
-        document.getElementById('wmPngPreviewImg').src = dataUrl;
-        document.getElementById('wmPngPreviewBox').classList.remove('hidden');
-        document.getElementById('btnClearPng').classList.remove('hidden');
-        document.getElementById('wmPngBtnLabel').textContent = 'Ganti PNG Watermark';
-        renderPreview();
-      };
-      img.src = dataUrl;
-    }
-
-    function clearCustomPng() {
-      state.watermark.pngDataUrl = null;
-      state.watermark.pngImg = null;
-      const photo = getActivePhoto();
-      if (photo) {
-        photo.watermark.pngDataUrl = null;
-        photo.watermark.pngImg = null;
-      }
-      if (state.applyAll.watermark) {
-        state.photos.forEach(p => {
-          p.watermark.pngDataUrl = null;
-          p.watermark.pngImg = null;
-        });
-      }
-      try { localStorage.removeItem(STORAGE_KEY_PNG); } catch (_) {}
-      document.getElementById('wmPngPreviewBox').classList.add('hidden');
-      document.getElementById('btnClearPng').classList.add('hidden');
-      document.getElementById('wmPngBtnLabel').textContent = 'Upload PNG Watermark';
-      setWmMode('text');
-      showToast('Watermark PNG dihapus.', 'info');
-    }
-
-    // =========================================================================
-    // MANAJEMEN FOTO
-    // =========================================================================
-    function handleFiles(fileList) {
-      const validFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
-      if (!validFiles.length) {
-        showToast('File harus berupa gambar (JPG, PNG, WebP).', 'error');
-        return;
-      }
-
-      let loadedCount = 0;
-      const startLen = state.photos.length;
-
-      validFiles.forEach((file) => {
-        const objectUrl = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          const natW = img.naturalWidth;
-          const natH = img.naturalHeight;
-          const isLandscape = natW > natH;
-
-          // Default settings diambil dari state global / foto aktif jika applyAll aktif
-          const baseRatio = state.ratio;
-          const baseAutoRotate = state.autoRotate;
-          const autoRotation = computeAutoRotation(isLandscape, baseRatio, baseAutoRotate);
-          const proxy = createPreviewProxy(img);
-
-          state.photos.push({
-            id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-            name: file.name,
-            objectUrl,
-            thumbSrc: proxy.thumbSrc,
-            img,
-            natW,
-            natH,
-            previewImg: proxy.img,
-            previewW: proxy.w,
-            previewH: proxy.h,
-            isLandscape,
-            ratio: baseRatio,
-            autoRotate: baseAutoRotate,
-            rotation: autoRotation,
-            zoom: 100,
-            offsetX: 0,
-            offsetY: 0,
-            watermark: createWatermarkCopy(state.watermark),
-            border: createBorderCopy(state.border),
-          });
-
-          loadedCount++;
-          if (loadedCount === validFiles.length) {
-            if (state.activeIndex === -1) {
-              state.activeIndex = 0;
-            } else if (startLen > 0) {
-              state.activeIndex = startLen;
-            }
-            updateUIState();
-            renderPreview();
-            showToast(`${validFiles.length} foto siap diproses!`, 'success');
-          }
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(objectUrl);
-          loadedCount++;
-          if (loadedCount === validFiles.length) {
-            updateUIState();
-            renderPreview();
-          }
-        };
-        img.src = objectUrl;
-      });
-    }
-
-    function getActivePhoto() {
-      return state.photos[state.activeIndex] || null;
-    }
-
-    function selectPhoto(index) {
-      if (index < 0 || index >= state.photos.length) return;
-      state.activeIndex = index;
-      updateUIState();
-      renderPreview();
-    }
-
-    function removeCurrentPhoto() {
-      if (state.activeIndex === -1) return;
-      const [removed] = state.photos.splice(state.activeIndex, 1);
-      revokePhotoUrl(removed);
-      if (state.photos.length === 0) {
-        state.activeIndex = -1;
-      } else if (state.activeIndex >= state.photos.length) {
-        state.activeIndex = state.photos.length - 1;
-      }
-      updateUIState();
-      renderPreview();
-    }
-
-    function clearAllPhotos() {
-      state.photos.forEach(revokePhotoUrl);
-      state.photos = [];
-      state.activeIndex = -1;
-      updateUIState();
-      renderPreview();
-      showToast('Antrean foto dikosongkan.', 'info');
-    }
-
-    // =========================================================================
-    // KONTROL RATIO, ROTASI, WATERMARK
-    // =========================================================================
-    function getRatioPreset(ratioKey) {
-      const key = ratioKey || getActiveRatio();
-      return RATIO_PRESETS[key] || RATIO_PRESETS['9:16'];
-    }
-
-    function getCanvasDims(ratioKey) {
-      const preset = getRatioPreset(ratioKey);
-      return { w: preset.w, h: preset.h };
-    }
-
-    function updateRatioButtons() {
-      const activeRatio = getActiveRatio();
-      document.querySelectorAll('.ratio-tab').forEach(btn => {
-        const isActive = btn.dataset.ratio === activeRatio;
-        btn.className = isActive
-          ? 'ratio-tab py-1.5 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
-          : 'ratio-tab py-1.5 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
-      });
-    }
-
-    function setManualRotation(deg) {
-      const photo = getActivePhoto();
-      if (!photo) return;
-      photo.rotation = deg;
-      if (state.applyAll.framing) {
-        state.photos.forEach(p => { p.rotation = deg; });
-      }
-      updateUIState();
-      renderPreview();
-    }
-
-    function resetCurrentTransform() {
-      const photo = getActivePhoto();
-      if (!photo) return;
-      photo.rotation = computeAutoRotation(photo.isLandscape, photo.ratio, photo.autoRotate);
-      photo.zoom = 100;
-      photo.offsetX = 0;
-      photo.offsetY = 0;
-      if (state.applyAll.framing) {
-        state.photos.forEach(p => {
-          p.rotation = computeAutoRotation(p.isLandscape, p.ratio, p.autoRotate);
-          p.zoom = 100;
-          p.offsetX = 0;
-          p.offsetY = 0;
-        });
-      }
-      updateUIState();
-      renderPreview();
-    }
-
-    function setWmMode(mode) {
-      const wm = getActiveWatermark();
-      wm.mode = mode;
-      if (state.applyAll.watermark || !getActivePhoto()) {
-        state.watermark.mode = mode;
-        state.photos.forEach(p => { p.watermark.mode = mode; });
-      }
-      syncWatermarkUI(wm);
-      renderPreview();
-    }
-
-    function syncWatermarkUI(wm) {
-      document.getElementById('toggleWatermark').checked = wm.enabled;
-      document.getElementById('wmTextInput').value = wm.text;
-
-      const btnText = document.getElementById('btnWmText');
-      const btnPng = document.getElementById('btnWmPng');
-      const textOpts = document.getElementById('wmTextOptions');
-      const pngOpts = document.getElementById('wmPngOptions');
-
-      if (wm.mode === 'text') {
-        btnText.className = 'py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white';
-        btnPng.className = 'py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200';
-        textOpts.classList.remove('hidden');
-        pngOpts.classList.add('hidden');
-      } else {
-        btnPng.className = 'py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white';
-        btnText.className = 'py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200';
-        pngOpts.classList.remove('hidden');
-        textOpts.classList.add('hidden');
-      }
-
-      if (wm.pngDataUrl) {
-        document.getElementById('wmPngPreviewImg').src = wm.pngDataUrl;
-        document.getElementById('wmPngPreviewBox').classList.remove('hidden');
-        document.getElementById('btnClearPng').classList.remove('hidden');
-        document.getElementById('wmPngBtnLabel').textContent = 'Ganti PNG Watermark';
-      } else {
-        document.getElementById('wmPngPreviewBox').classList.add('hidden');
-        document.getElementById('btnClearPng').classList.add('hidden');
-        document.getElementById('wmPngBtnLabel').textContent = 'Upload PNG Watermark';
-      }
-
-      document.getElementById('sliderWmX').value = wm.x;
-      document.getElementById('valWmX').textContent = `${wm.x}%`;
-      document.getElementById('sliderWmY').value = wm.y;
-      document.getElementById('valWmY').textContent = `${wm.y}%`;
-      document.getElementById('sliderWmSize').value = wm.size;
-      document.getElementById('valWmSize').textContent = `${wm.size}`;
-      document.getElementById('sliderWmOpacity').value = wm.opacity;
-      document.getElementById('valWmOpacity').textContent = `${wm.opacity}%`;
-
-      document.querySelectorAll('.preset-btn').forEach(btn => {
-        const isActive = btn.dataset.preset === wm.preset;
-        btn.className = isActive
-          ? 'preset-btn py-1.5 px-1 text-[11px] font-medium rounded-lg border border-studio-accent/60 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
-          : 'preset-btn py-1.5 px-1 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
-      });
-    }
-
-    function setWmPreset(preset) {
-      const applyPreset = (wm) => {
-        wm.preset = preset;
-        if (preset === 'left-vertical') {
-          wm.x = 10;
-          wm.y = 50;
-          wm.rotation = 90;
-        } else if (preset === 'bottom-center') {
-          wm.x = 50;
-          wm.y = 92;
-          wm.rotation = 0;
-        } else if (preset === 'right-vertical') {
-          wm.x = 90;
-          wm.y = 50;
-          wm.rotation = 90;
-        }
-      };
-
-      const activeWm = getActiveWatermark();
-      applyPreset(activeWm);
-      if (state.applyAll.watermark || !getActivePhoto()) {
-        applyPreset(state.watermark);
-        state.photos.forEach(p => applyPreset(p.watermark));
-      }
-
-      syncWatermarkUI(activeWm);
-      renderPreview();
-    }
-
-    // =========================================================================
-    // UPDATE UI
-    // =========================================================================
-    function updateUIState() {
-      const photo = getActivePhoto();
-      const hasPhotos = state.photos.length > 0;
-
-      document.getElementById('emptyState').classList.toggle('hidden', hasPhotos);
-      document.getElementById('previewWrapper').classList.toggle('hidden', !hasPhotos);
-      document.getElementById('previewWrapper').classList.toggle('flex', hasPhotos);
-      document.getElementById('statusBar').classList.toggle('hidden', !hasPhotos);
-      document.getElementById('statusBar').classList.toggle('flex', hasPhotos);
-      document.getElementById('batchStrip').classList.toggle('hidden', !hasPhotos);
-
-      document.getElementById('btnDownloadCurrent').disabled = !hasPhotos;
-      document.getElementById('btnDownloadAll').disabled = !hasPhotos;
-      document.getElementById('btnDownloadAllText').textContent =
-        state.photos.length > 1 ? `Download Semua (${state.photos.length} Foto - ZIP)` : 'Download Semua (ZIP)';
-
-      // Sync Ratio tabs & resolution label ke foto aktif
-      updateRatioButtons();
-      const activePreset = getRatioPreset(getActiveRatio());
-      document.getElementById('canvasResLabel').textContent = `${activePreset.w} × ${activePreset.h} px (${activePreset.label})`;
-      // Sync Watermark & Border panel ke foto aktif
-      syncWatermarkUI(getActiveWatermark());
-      syncBorderUI(getActiveBorder());
-
-      if (photo) {
-        document.getElementById('fileNameLabel').textContent = photo.name;
-        document.getElementById('dimLabel').textContent = `${photo.natW}×${photo.natH}px`;
-
-        const badge = document.getElementById('orientationBadge');
-        const targetIsPortrait = getRatioPreset(photo.ratio).isPortrait;
-        if (photo.isLandscape) {
-          badge.innerHTML = `<i data-lucide="rotate-cw" class="w-3 h-3"></i> Landscape → ${photo.rotation}°${photo.autoRotate && targetIsPortrait ? ' (Auto)' : ''}`;
-          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-studio-accent/15 text-studio-accent border border-studio-accent/30 shrink-0';
-        } else {
-          badge.innerHTML = `<i data-lucide="smartphone" class="w-3 h-3"></i> Portrait → ${photo.rotation}°${photo.autoRotate && !targetIsPortrait ? ' (Auto)' : ''}`;
-          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0';
-        }
-
-        // Sync Framing & Rotasi sliders ke foto aktif
-        document.getElementById('toggleAutoRotate').checked = photo.autoRotate;
-        document.getElementById('sliderZoom').value = photo.zoom;
-        document.getElementById('valZoom').textContent = `${photo.zoom}%`;
-        document.getElementById('sliderOffsetX').value = photo.offsetX;
-        document.getElementById('valOffsetX').textContent = `${photo.offsetX}%`;
-        document.getElementById('sliderOffsetY').value = photo.offsetY;
-        document.getElementById('valOffsetY').textContent = `${photo.offsetY}%`;
-
-        // Highlight manual rotation button
-        document.querySelectorAll('.rot-btn').forEach(btn => {
-          const isAct = Number(btn.dataset.rot) === photo.rotation;
-          btn.className = isAct
-            ? 'rot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
-            : 'rot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
-        });
-      }
-
-      // Render thumbnail strip
-      document.getElementById('photoCount').textContent = state.photos.length;
-      const thumbList = document.getElementById('thumbnailList');
-      thumbList.innerHTML = '';
-      state.photos.forEach((p, idx) => {
-        const isSelected = idx === state.activeIndex;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => selectPhoto(idx);
-        btn.className = `relative shrink-0 w-14 h-20 rounded-lg overflow-hidden border-2 transition cursor-pointer ${isSelected ? 'border-studio-accent ring-2 ring-studio-accent/30' : 'border-studio-border opacity-70 hover:opacity-100'}`;
-        btn.innerHTML = `
-          <img src="${p.thumbSrc || p.objectUrl}" alt="${p.name}" class="w-full h-full object-cover" />
-          <span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/75 text-[9px] text-white font-medium">
-            ${p.isLandscape ? 'L' : 'P'}
-          </span>
-        `;
-        thumbList.appendChild(btn);
-      });
-
-      if (window.lucide) lucide.createIcons();
-    }
-
-    // =========================================================================
-    // RENDERING ENGINE (CANVAS 2D)
-    // =========================================================================
-    function renderPhotoToCanvas(photo, targetCanvas, scale = 1, usePreview = false) {
-      const { w: baseW, h: baseH } = getCanvasDims(photo.ratio);
-      const cw = Math.round(baseW * scale);
-      const ch = Math.round(baseH * scale);
-      targetCanvas.width = cw;
-      targetCanvas.height = ch;
-      const ctx = targetCanvas.getContext('2d');
-
-      const srcImg = usePreview && photo.previewImg ? photo.previewImg : photo.img;
-      const srcW = usePreview && photo.previewW ? photo.previewW : photo.natW;
-      const srcH = usePreview && photo.previewH ? photo.previewH : photo.natH;
-
-      // Background hitam matte
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, cw, ch);
-
-      // Hitung ukuran efektif gambar setelah rotasi
-      const rad = (photo.rotation * Math.PI) / 180;
-      const isRotated90or270 = photo.rotation === 90 || photo.rotation === 270;
-      const effW = isRotated90or270 ? srcH : srcW;
-      const effH = isRotated90or270 ? srcW : srcH;
-
-      // Object-fit: cover scale
-      const coverScale = Math.max(cw / effW, ch / effH);
-      const finalScale = coverScale * (photo.zoom / 100);
-
-      // Offset geser user
-      const tx = cw / 2 + (photo.offsetX / 100) * (cw * 0.5);
-      const ty = ch / 2 + (photo.offsetY / 100) * (ch * 0.5);
-
-      ctx.save();
-      ctx.translate(tx, ty);
-      ctx.rotate(rad);
-      ctx.scale(finalScale, finalScale);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = usePreview ? 'low' : 'high';
-      ctx.drawImage(srcImg, -srcW / 2, -srcH / 2);
-      ctx.restore();
-
-      // Gambar Watermark milik foto ini
-      const wm = photo.watermark || state.watermark;
-      if (wm.enabled) {
-        drawWatermark(ctx, cw, ch, wm);
-      }
-
-      // Gambar Border / Bingkai milik foto ini
-      const border = photo.border || state.border;
-      if (border && border.size > 0) {
-        const bw = border.size * scale;
-        ctx.save();
-        ctx.strokeStyle = border.color || '#FFFFFF';
-        ctx.lineWidth = bw * 2;
-        ctx.strokeRect(0, 0, cw, ch);
-        ctx.restore();
-      }
-    }
-
-    function drawWatermark(ctx, cw, ch, wm) {
-      const x = (wm.x / 100) * cw;
-      const y = (wm.y / 100) * ch;
-      const rad = (wm.rotation * Math.PI) / 180;
-
-      ctx.save();
-      ctx.globalAlpha = wm.opacity / 100;
-      ctx.translate(x, y);
-      ctx.rotate(rad);
-
-      if (wm.mode === 'png' && wm.pngImg) {
-        const targetW = (wm.size / 100) * cw;
-        const aspect = wm.pngImg.naturalHeight / (wm.pngImg.naturalWidth || 1);
-        const targetH = targetW * aspect;
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(wm.pngImg, -targetW / 2, -targetH / 2, targetW, targetH);
-      } else if (wm.text && wm.text.trim() !== '') {
-        const fontSize = Math.round((wm.size / 1080) * Math.min(cw, ch) * 1.15);
-        ctx.font = `500 ${fontSize}px "Barlow Condensed", "Inter", sans-serif`;
-        ctx.fillStyle = '#ffffff';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(0,0,0,0.55)';
-        ctx.shadowBlur = Math.max(4, fontSize * 0.2);
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 1;
-        ctx.fillText(wm.text, 0, 0);
-      }
-
-      ctx.restore();
-    }
-
-    function renderPreview() {
-      if (wmRafId) cancelAnimationFrame(wmRafId);
-      wmRafId = requestAnimationFrame(() => {
-        wmRafId = null;
-        const photo = getActivePhoto();
-        if (!photo) {
-          previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-          return;
-        }
-        renderPhotoToCanvas(photo, previewCanvas, PREVIEW_SCALE, true);
-      });
-    }
-
     function handleCollageFiles(fileList) {
-      const validFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
-      if (!validFiles.length) {
-        showToast('File harus berupa gambar (JPG, PNG, WebP).', 'error');
-        return;
-      }
-
+      const validFiles = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+      if (!validFiles.length) return showToast('File harus berupa gambar (JPG, PNG, WebP).', 'error');
       const remaining = MAX_COLLAGE_PHOTOS - collageState.items.length;
-      if (remaining <= 0) {
-        showToast(`Maksimal ${MAX_COLLAGE_PHOTOS} foto untuk kolase.`, 'error');
-        return;
-      }
-
-      let filesToLoad = validFiles;
-      if (validFiles.length > remaining) {
-        filesToLoad = validFiles.slice(0, remaining);
-        showToast(`Maksimal ${MAX_COLLAGE_PHOTOS} foto. Hanya ${remaining} foto pertama yang ditambahkan.`, 'info');
-      }
-
+      if (remaining <= 0) return showToast(`Maksimal ${MAX_COLLAGE_PHOTOS} foto untuk kolase.`, 'error');
+      const filesToLoad = validFiles.slice(0, remaining);
       let loaded = 0;
       filesToLoad.forEach((file) => {
         const objectUrl = URL.createObjectURL(file);
@@ -1939,28 +2093,14 @@
         img.onerror = () => {
           URL.revokeObjectURL(objectUrl);
           loaded++;
-          if (loaded === filesToLoad.length) {
-            updateCollageUI();
-            renderCollage();
-          }
+          if (loaded === filesToLoad.length) { updateCollageUI(); renderCollage(); }
         };
         img.src = objectUrl;
       });
     }
 
-    function setCollageRatio(ratio) {
-      if (!RATIO_PRESETS[ratio]) return;
-      collageState.ratio = ratio;
-      updateCollageUI();
-      renderCollage();
-    }
-
-    function setCollageLayout(layout) {
-      collageState.layout = layout;
-      updateCollageUI();
-      renderCollage();
-    }
-
+    function setCollageRatio(ratio) { if (RATIO_PRESETS[ratio]) { collageState.ratio = ratio; updateCollageUI(); renderCollage(); } }
+    function setCollageLayout(layout) { collageState.layout = layout; updateCollageUI(); renderCollage(); }
     function setCollageBorderColor(hex) {
       const upper = hex.toUpperCase();
       collageState.borderColor = upper;
@@ -1968,79 +2108,47 @@
       document.getElementById('valCollageBorderColor').textContent = upper;
       renderCollage();
     }
-
     function setCollageSlotRotation(deg) {
-      const item = collageState.items[collageState.activeSlot];
-      if (!item) return;
-      item.rotation = deg;
-      updateCollageUI();
-      renderCollage();
+      const item = collageState.items[collageState.activeSlot]; if (!item) return;
+      item.rotation = deg; updateCollageUI(); renderCollage();
     }
-
     function resetCollageSlot() {
-      const item = collageState.items[collageState.activeSlot];
-      if (!item) return;
-      item.rotation = 0;
-      item.zoom = 100;
-      item.offsetX = 0;
-      item.offsetY = 0;
-      updateCollageUI();
-      renderCollage();
+      const item = collageState.items[collageState.activeSlot]; if (!item) return;
+      item.rotation = 0; item.zoom = 100; item.offsetX = 0; item.offsetY = 0;
+      updateCollageUI(); renderCollage();
     }
-
-    function selectCollageSlot(idx) {
-      collageState.activeSlot = idx;
-      updateCollageUI();
-      renderCollage();
+    function selectCollageSlot(idx) { collageState.activeSlot = idx; updateCollageUI(); renderCollage(); }
+    function moveCollageSlot(dir) {
+      const i = collageState.activeSlot, t = i + dir;
+      if (i < 0 || i >= collageState.items.length || t < 0 || t >= collageState.items.length) return;
+      [collageState.items[i], collageState.items[t]] = [collageState.items[t], collageState.items[i]];
+      collageState.activeSlot = t; updateCollageUI(); renderCollage();
     }
-
-    function moveCollageSlot(direction) {
-      const idx = collageState.activeSlot;
-      const target = idx + direction;
-      if (idx < 0 || idx >= collageState.items.length) return;
-      if (target < 0 || target >= collageState.items.length) return;
-
-      const temp = collageState.items[idx];
-      collageState.items[idx] = collageState.items[target];
-      collageState.items[target] = temp;
-      collageState.activeSlot = target;
-
-      updateCollageUI();
-      renderCollage();
-    }
-
     function removeCollageSlot() {
-      const idx = collageState.activeSlot;
-      if (idx < 0 || idx >= collageState.items.length) return;
-      const [removed] = collageState.items.splice(idx, 1);
+      const i = collageState.activeSlot;
+      if (i < 0 || i >= collageState.items.length) return;
+      const [removed] = collageState.items.splice(i, 1);
       revokePhotoUrl(removed);
-      if (collageState.activeSlot >= collageState.items.length) {
-        collageState.activeSlot = Math.max(0, collageState.items.length - 1);
-      }
-      updateCollageUI();
-      renderCollage();
+      if (collageState.activeSlot >= collageState.items.length) collageState.activeSlot = Math.max(0, collageState.items.length - 1);
+      updateCollageUI(); renderCollage();
     }
-
     function clearCollagePhotos() {
       collageState.items.forEach(revokePhotoUrl);
       collageState.items = [];
       collageState.activeSlot = 0;
-      updateCollageUI();
-      renderCollage();
+      updateCollageUI(); renderCollage();
       showToast('Semua foto kolase dikosongkan.', 'info');
     }
 
     function updateCollageUI() {
       const preset = getRatioPreset(collageState.ratio);
       document.getElementById('collageResLabel').textContent = `${preset.w} × ${preset.h} px (${preset.label})`;
-
       document.querySelectorAll('.cratio-btn').forEach(btn => {
         const active = btn.dataset.cratio === collageState.ratio;
         btn.className = active
           ? 'cratio-btn py-1.5 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
           : 'cratio-btn py-1.5 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
       });
-
       document.querySelectorAll('.clayout-btn').forEach(btn => {
         const active = btn.dataset.layout === collageState.layout;
         btn.className = active
@@ -2080,10 +2188,7 @@
           btn.type = 'button';
           btn.onclick = () => selectCollageSlot(idx);
           btn.className = `relative shrink-0 w-14 h-20 rounded-lg overflow-hidden border-2 transition cursor-pointer ${isSelected ? 'border-studio-accent ring-2 ring-studio-accent/30' : 'border-studio-border opacity-75 hover:opacity-100'}`;
-          btn.innerHTML = `
-            <img src="${item.thumbSrc || item.objectUrl}" alt="${item.name}" class="w-full h-full object-cover" />
-            <span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/75 text-[9px] text-white font-medium">${idx + 1}</span>
-          `;
+          btn.innerHTML = `<img src="${item.thumbSrc || item.objectUrl}" alt="${item.name}" class="w-full h-full object-cover" /><span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/75 text-[9px] text-white font-medium">${idx + 1}</span>`;
           list.appendChild(btn);
         });
       }
@@ -2100,7 +2205,6 @@
       targetCanvas.width = cw;
       targetCanvas.height = ch;
       const ctx = targetCanvas.getContext('2d');
-
       ctx.fillStyle = collageState.borderColor || '#FFFFFF';
       ctx.fillRect(0, 0, cw, ch);
 
@@ -2111,22 +2215,16 @@
         ctx.beginPath();
         ctx.rect(s.x, s.y, s.w, s.h);
         ctx.clip();
-
         if (item && item.img) {
           const srcImg = usePreview && item.previewImg ? item.previewImg : item.img;
           const srcW = usePreview && item.previewW ? item.previewW : item.natW;
           const srcH = usePreview && item.previewH ? item.previewH : item.natH;
-          const rad = (item.rotation * Math.PI) / 180;
           const isRot = item.rotation === 90 || item.rotation === 270;
           const effW = isRot ? srcH : srcW;
           const effH = isRot ? srcW : srcH;
-          const coverScale = Math.max(s.w / effW, s.h / effH);
-          const finalScale = coverScale * (item.zoom / 100);
-          const tx = s.x + s.w / 2 + (item.offsetX / 100) * (s.w * 0.5);
-          const ty = s.y + s.h / 2 + (item.offsetY / 100) * (s.h * 0.5);
-
-          ctx.translate(tx, ty);
-          ctx.rotate(rad);
+          const finalScale = Math.max(s.w / effW, s.h / effH) * (item.zoom / 100);
+          ctx.translate(s.x + s.w / 2 + (item.offsetX / 100) * (s.w * 0.5), s.y + s.h / 2 + (item.offsetY / 100) * (s.h * 0.5));
+          ctx.rotate((item.rotation * Math.PI) / 180);
           ctx.scale(finalScale, finalScale);
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = usePreview ? 'low' : 'high';
@@ -2164,22 +2262,14 @@
       const scale = Number(document.getElementById('collageExportScale').value) || 1;
       const mimeType = document.getElementById('collageExportFormat').value;
       const quality = mimeType === 'image/jpeg' ? 0.92 : undefined;
-
       const offCanvas = document.createElement('canvas');
       renderCollageToCanvas(offCanvas, scale, false);
-
       offCanvas.toBlob((blob) => {
-        if (!blob) {
-          showToast('Gagal mengekspor kolase.', 'error');
-          return;
-        }
+        if (!blob) return showToast('Gagal mengekspor kolase.', 'error');
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        const ratioTag = collageState.ratio.replace(':', 'x');
-        const scaleTag = scale > 1 ? `_${scale}x` : '';
-        const ext = getExportExtension(mimeType);
         a.href = url;
-        a.download = `sideofiman_kolase_${collageState.layout}_${ratioTag}${scaleTag}.${ext}`;
+        a.download = `sideofiman_kolase_${collageState.layout}_${collageState.ratio.replace(':', 'x')}${scale > 1 ? `_${scale}x` : ''}.${getExportExtension(mimeType)}`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -2187,6 +2277,711 @@
         showToast(`Kolase berhasil didownload (${scale}x)!`, 'success');
       }, mimeType, quality);
     }
+
+    function setupCollageListeners() {
+      document.getElementById('collageFileInput')?.addEventListener('change', (e) => {
+        if (e.target.files?.length) { handleCollageFiles(e.target.files); e.target.value = ''; }
+      });
+      collageCanvas?.addEventListener('click', (e) => {
+        const rect = collageCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * collageCanvas.width;
+        const cy = ((e.clientY - rect.top) / rect.height) * collageCanvas.height;
+        const gap = Math.round(collageState.gap * PREVIEW_SCALE);
+        const border = Math.round(collageState.border * PREVIEW_SCALE);
+        const slots = getCollageSlotRects(collageCanvas.width, collageCanvas.height, collageState.layout, gap, border);
+        const hitIdx = slots.findIndex(s => cx >= s.x && cx <= s.x + s.w && cy >= s.y && cy <= s.y + s.h);
+        if (hitIdx !== -1) selectCollageSlot(hitIdx);
+      });
+      document.getElementById('sliderCollageZoom')?.addEventListener('input', (e) => {
+        const item = collageState.items[collageState.activeSlot]; if (!item) return;
+        item.zoom = Number(e.target.value);
+        document.getElementById('valCollageZoom').textContent = `${item.zoom}%`;
+        renderCollage();
+      });
+      document.getElementById('sliderCollageOffsetX')?.addEventListener('input', (e) => {
+        const item = collageState.items[collageState.activeSlot]; if (!item) return;
+        item.offsetX = Number(e.target.value);
+        document.getElementById('valCollageOffsetX').textContent = `${item.offsetX}%`;
+        renderCollage();
+      });
+      document.getElementById('sliderCollageOffsetY')?.addEventListener('input', (e) => {
+        const item = collageState.items[collageState.activeSlot]; if (!item) return;
+        item.offsetY = Number(e.target.value);
+        document.getElementById('valCollageOffsetY').textContent = `${item.offsetY}%`;
+        renderCollage();
+      });
+      document.getElementById('sliderCollageGap')?.addEventListener('input', (e) => {
+        collageState.gap = Number(e.target.value);
+        document.getElementById('valCollageGap').textContent = `${collageState.gap} px`;
+        renderCollage();
+      });
+      document.getElementById('sliderCollageBorder')?.addEventListener('input', (e) => {
+        collageState.border = Number(e.target.value);
+        document.getElementById('valCollageBorder').textContent = `${collageState.border} px`;
+        renderCollage();
+      });
+      document.getElementById('inputCollageBorderColor')?.addEventListener('input', (e) => setCollageBorderColor(e.target.value));
+    }
+
+    // =========================================================================
+    // WATERMARKER STATE & ENGINE (v5.4 EXACT + WARNA TEKS)
+    // =========================================================================
+    const STORAGE_KEY_TEXT = 'sideofiman_custom_wm_text';
+    const previewCanvas = document.getElementById('previewCanvas');
+    const previewCtx = previewCanvas.getContext('2d');
+    let wmRafId = null;
+
+    const state = {
+      ratio: '9:16',
+      autoRotate: true,
+      applyAll: { ratio: false, framing: false, watermark: false, border: false },
+      photos: [],
+      activeIndex: -1,
+      border: { size: 0, color: '#FFFFFF' },
+      watermark: {
+        enabled: true,
+        mode: 'text',
+        text: localStorage.getItem(STORAGE_KEY_TEXT) || 'COPYRIGHT©SIDEOFIMAN. ALL RIGHTS RESERVED',
+        color: '#FFFFFF',
+        pngDataUrl: localStorage.getItem(STORAGE_KEY_PNG) || null,
+        pngImg: null,
+        preset: 'left-vertical',
+        x: 10,
+        y: 50,
+        size: 24,
+        opacity: 92,
+        rotation: 90,
+      }
+    };
+
+    function createWatermarkCopy(src) {
+      return { ...src };
+    }
+    function createBorderCopy(src) {
+      return { size: src.size, color: src.color };
+    }
+    function getActivePhoto() { return state.photos[state.activeIndex] || null; }
+    function getActiveBorder() { const p = getActivePhoto(); return p ? p.border : state.border; }
+    function getActiveWatermark() { const p = getActivePhoto(); return p ? p.watermark : state.watermark; }
+    function getActiveRatio() { const p = getActivePhoto(); return p ? p.ratio : state.ratio; }
+
+    function computeAutoRotation(isLandscape, ratioKey, autoRotateEnabled) {
+      if (!autoRotateEnabled) return 0;
+      const targetIsPortrait = getRatioPreset(ratioKey).isPortrait;
+      if (isLandscape && targetIsPortrait) return 90;
+      if (!isLandscape && !targetIsPortrait) return 90;
+      return 0;
+    }
+
+    function toggleApplyAll(section, checked) {
+      state.applyAll[section] = checked;
+      if (section === 'ratio') {
+        document.querySelectorAll('.apply-all-ratio').forEach(cb => { cb.checked = checked; });
+      }
+      if (!checked) return;
+      const active = getActivePhoto();
+      if (!active || state.photos.length <= 1) return;
+      if (section === 'ratio') {
+        state.photos.forEach(p => {
+          p.ratio = active.ratio;
+          p.rotation = computeAutoRotation(p.isLandscape, p.ratio, p.autoRotate);
+        });
+        showToast(`Rasio ${active.ratio} diterapkan ke semua foto.`, 'success');
+      } else if (section === 'framing') {
+        state.photos.forEach(p => {
+          p.autoRotate = active.autoRotate;
+          p.rotation = active.rotation;
+          p.zoom = active.zoom;
+          p.offsetX = active.offsetX;
+          p.offsetY = active.offsetY;
+        });
+        showToast('Setting framing & rotasi diterapkan ke semua foto.', 'success');
+      } else if (section === 'watermark') {
+        state.photos.forEach(p => { p.watermark = createWatermarkCopy(active.watermark); });
+        showToast('Setting watermark diterapkan ke semua foto.', 'success');
+      } else if (section === 'border') {
+        state.photos.forEach(p => { p.border = createBorderCopy(active.border); });
+        showToast('Setting border diterapkan ke semua foto.', 'success');
+      }
+      updateUIState();
+      renderPreview();
+    }
+
+    function setRatio(ratioKey) {
+      if (!RATIO_PRESETS[ratioKey]) return;
+      const photo = getActivePhoto();
+      if (state.applyAll.ratio || !photo) {
+        state.ratio = ratioKey;
+        state.photos.forEach(p => {
+          p.ratio = ratioKey;
+          p.rotation = computeAutoRotation(p.isLandscape, p.ratio, p.autoRotate);
+        });
+      } else {
+        photo.ratio = ratioKey;
+        photo.rotation = computeAutoRotation(photo.isLandscape, photo.ratio, photo.autoRotate);
+      }
+      updateUIState();
+      renderPreview();
+    }
+
+    function updateRatioButtons() {
+      const activeRatio = getActiveRatio();
+      document.querySelectorAll('.ratio-tab').forEach(btn => {
+        const isActive = btn.dataset.ratio === activeRatio;
+        btn.className = isActive
+          ? 'ratio-tab py-1.5 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
+          : 'ratio-tab py-1.5 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
+      });
+    }
+
+    function setManualRotation(deg) {
+      const photo = getActivePhoto();
+      if (!photo) return;
+      photo.rotation = deg;
+      if (state.applyAll.framing) state.photos.forEach(p => { p.rotation = deg; });
+      updateUIState();
+      renderPreview();
+    }
+
+    function resetCurrentTransform() {
+      const photo = getActivePhoto();
+      if (!photo) return;
+      photo.rotation = computeAutoRotation(photo.isLandscape, photo.ratio, photo.autoRotate);
+      photo.zoom = 100; photo.offsetX = 0; photo.offsetY = 0;
+      if (state.applyAll.framing) {
+        state.photos.forEach(p => {
+          p.rotation = computeAutoRotation(p.isLandscape, p.ratio, p.autoRotate);
+          p.zoom = 100; p.offsetX = 0; p.offsetY = 0;
+        });
+      }
+      updateUIState();
+      renderPreview();
+    }
+
+    function setWmMode(mode) {
+      const wm = getActiveWatermark();
+      wm.mode = mode;
+      if (state.applyAll.watermark || !getActivePhoto()) {
+        state.watermark.mode = mode;
+        state.photos.forEach(p => { p.watermark.mode = mode; });
+      }
+      syncWatermarkUI(wm);
+      renderPreview();
+    }
+
+    function setWmTextColor(color) {
+      const upper = color.toUpperCase();
+      const wm = getActiveWatermark();
+      wm.color = upper;
+      if (state.applyAll.watermark || !getActivePhoto()) {
+        state.watermark.color = upper;
+        state.photos.forEach(p => { p.watermark.color = upper; });
+      }
+      syncWatermarkUI(wm);
+      renderPreview();
+    }
+
+    function setWmPreset(preset) {
+      const applyPreset = (wm) => {
+        wm.preset = preset;
+        if (preset === 'left-vertical') { wm.x = 10; wm.y = 50; wm.rotation = 90; }
+        else if (preset === 'bottom-center') { wm.x = 50; wm.y = 92; wm.rotation = 0; }
+        else if (preset === 'right-vertical') { wm.x = 90; wm.y = 50; wm.rotation = 90; }
+      };
+      const activeWm = getActiveWatermark();
+      applyPreset(activeWm);
+      if (state.applyAll.watermark || !getActivePhoto()) {
+        applyPreset(state.watermark);
+        state.photos.forEach(p => applyPreset(p.watermark));
+      }
+      syncWatermarkUI(activeWm);
+      renderPreview();
+    }
+
+    function setBorderColor(hex) {
+      const upperHex = hex.toUpperCase();
+      const b = getActiveBorder();
+      b.color = upperHex;
+      if (state.applyAll.border || !getActivePhoto()) {
+        state.border.color = upperHex;
+        state.photos.forEach(p => { p.border.color = upperHex; });
+      }
+      document.getElementById('inputBorderColor').value = upperHex;
+      document.getElementById('valBorderColor').textContent = upperHex;
+      renderPreview();
+    }
+
+    function syncBorderUI(b) {
+      const border = b || state.border;
+      document.getElementById('sliderBorderSize').value = border.size;
+      document.getElementById('valBorderSize').textContent = `${border.size} px`;
+      document.getElementById('inputBorderColor').value = border.color;
+      document.getElementById('valBorderColor').textContent = border.color.toUpperCase();
+    }
+
+    function syncWatermarkUI(wm) {
+      document.getElementById('toggleWatermark').checked = wm.enabled;
+      document.getElementById('wmTextInput').value = wm.text;
+
+      const btnText = document.getElementById('btnWmText');
+      const btnPng = document.getElementById('btnWmPng');
+      const textOpts = document.getElementById('wmTextOptions');
+      const pngOpts = document.getElementById('wmPngOptions');
+
+      if (wm.mode === 'text') {
+        btnText.className = 'py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white';
+        btnPng.className = 'py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200';
+        textOpts.classList.remove('hidden');
+        pngOpts.classList.add('hidden');
+      } else {
+        btnPng.className = 'py-1.5 text-xs font-medium rounded-lg transition bg-studio-card text-white';
+        btnText.className = 'py-1.5 text-xs font-medium rounded-lg transition text-zinc-400 hover:text-zinc-200';
+        pngOpts.classList.remove('hidden');
+        textOpts.classList.add('hidden');
+      }
+
+      const btnW = document.getElementById('btnWmColorWhite');
+      const btnB = document.getElementById('btnWmColorBlack');
+      if (btnW && btnB) {
+        const isWhite = (wm.color || '#FFFFFF') !== '#000000';
+        btnW.className = isWhite
+          ? 'py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer inline-flex items-center justify-center gap-1.5'
+          : 'py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1.5';
+        btnB.className = !isWhite
+          ? 'py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer inline-flex items-center justify-center gap-1.5'
+          : 'py-1 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1.5';
+      }
+
+      if (wm.pngDataUrl) {
+        document.getElementById('wmPngPreviewImg').src = wm.pngDataUrl;
+        document.getElementById('wmPngPreviewBox').classList.remove('hidden');
+        document.getElementById('btnClearPng').classList.remove('hidden');
+        document.getElementById('wmPngBtnLabel').textContent = 'Ganti PNG Watermark';
+      } else {
+        document.getElementById('wmPngPreviewBox').classList.add('hidden');
+        document.getElementById('btnClearPng').classList.add('hidden');
+        document.getElementById('wmPngBtnLabel').textContent = 'Upload PNG Watermark';
+      }
+
+      document.getElementById('sliderWmX').value = wm.x;
+      document.getElementById('valWmX').textContent = `${wm.x}%`;
+      document.getElementById('sliderWmY').value = wm.y;
+      document.getElementById('valWmY').textContent = `${wm.y}%`;
+      document.getElementById('sliderWmSize').value = wm.size;
+      document.getElementById('valWmSize').textContent = `${wm.size}`;
+      document.getElementById('sliderWmOpacity').value = wm.opacity;
+      document.getElementById('valWmOpacity').textContent = `${wm.opacity}%`;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const isActive = btn.dataset.preset === wm.preset;
+        btn.className = isActive
+          ? 'preset-btn py-1.5 px-1 text-[11px] font-medium rounded-lg border border-studio-accent/60 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
+          : 'preset-btn py-1.5 px-1 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
+      });
+    }
+
+    function loadSavedPng(dataUrl, applyToActive = false) {
+      const img = new Image();
+      img.onload = () => {
+        state.watermark.pngDataUrl = dataUrl;
+        state.watermark.pngImg = img;
+        if (applyToActive) {
+          const photo = getActivePhoto();
+          if (photo) { photo.watermark.pngDataUrl = dataUrl; photo.watermark.pngImg = img; }
+          if (state.applyAll.watermark) {
+            state.photos.forEach(p => { p.watermark.pngDataUrl = dataUrl; p.watermark.pngImg = img; });
+          }
+        }
+        document.getElementById('wmPngPreviewImg').src = dataUrl;
+        document.getElementById('wmPngPreviewBox').classList.remove('hidden');
+        document.getElementById('btnClearPng').classList.remove('hidden');
+        document.getElementById('wmPngBtnLabel').textContent = 'Ganti PNG Watermark';
+        renderPreview();
+      };
+      img.src = dataUrl;
+    }
+
+    function clearCustomPng() {
+      state.watermark.pngDataUrl = null;
+      state.watermark.pngImg = null;
+      const photo = getActivePhoto();
+      if (photo) { photo.watermark.pngDataUrl = null; photo.watermark.pngImg = null; }
+      if (state.applyAll.watermark) {
+        state.photos.forEach(p => { p.watermark.pngDataUrl = null; p.watermark.pngImg = null; });
+      }
+      try { localStorage.removeItem(STORAGE_KEY_PNG); } catch (_) {}
+      setWmMode('text');
+      showToast('Watermark PNG dihapus.', 'info');
+    }
+
+    function handleFiles(fileList) {
+      const validFiles = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+      if (!validFiles.length) return showToast('File harus berupa gambar (JPG, PNG, WebP).', 'error');
+      let loadedCount = 0;
+      const startLen = state.photos.length;
+      validFiles.forEach((file) => {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const natW = img.naturalWidth, natH = img.naturalHeight;
+          const isLandscape = natW > natH;
+          const proxy = createPreviewProxy(img);
+          state.photos.push({
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            name: file.name,
+            objectUrl,
+            thumbSrc: proxy.thumbSrc,
+            img,
+            natW, natH,
+            previewImg: proxy.img, previewW: proxy.w, previewH: proxy.h,
+            isLandscape,
+            ratio: state.ratio,
+            autoRotate: state.autoRotate,
+            rotation: computeAutoRotation(isLandscape, state.ratio, state.autoRotate),
+            zoom: 100, offsetX: 0, offsetY: 0,
+            watermark: createWatermarkCopy(state.watermark),
+            border: createBorderCopy(state.border),
+          });
+          loadedCount++;
+          if (loadedCount === validFiles.length) {
+            state.activeIndex = state.activeIndex === -1 ? 0 : startLen;
+            updateUIState();
+            renderPreview();
+            showToast(`${validFiles.length} foto siap diproses!`, 'success');
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          loadedCount++;
+          if (loadedCount === validFiles.length) { updateUIState(); renderPreview(); }
+        };
+        img.src = objectUrl;
+      });
+    }
+
+    function selectPhoto(index) {
+      if (index < 0 || index >= state.photos.length) return;
+      state.activeIndex = index;
+      updateUIState();
+      renderPreview();
+    }
+    function removeCurrentPhoto() {
+      if (state.activeIndex === -1) return;
+      const [removed] = state.photos.splice(state.activeIndex, 1);
+      revokePhotoUrl(removed);
+      state.activeIndex = state.photos.length === 0 ? -1 : Math.min(state.activeIndex, state.photos.length - 1);
+      updateUIState();
+      renderPreview();
+    }
+    function clearAllPhotos() {
+      state.photos.forEach(revokePhotoUrl);
+      state.photos = [];
+      state.activeIndex = -1;
+      updateUIState();
+      renderPreview();
+      showToast('Antrean foto dikosongkan.', 'info');
+    }
+
+    function updateUIState() {
+      const photo = getActivePhoto();
+      const hasPhotos = state.photos.length > 0;
+      document.getElementById('emptyState')?.classList.toggle('hidden', hasPhotos);
+      document.getElementById('previewWrapper')?.classList.toggle('hidden', !hasPhotos);
+      document.getElementById('previewWrapper')?.classList.toggle('flex', hasPhotos);
+      document.getElementById('statusBar')?.classList.toggle('hidden', !hasPhotos);
+      document.getElementById('statusBar')?.classList.toggle('flex', hasPhotos);
+      document.getElementById('batchStrip')?.classList.toggle('hidden', !hasPhotos);
+
+      document.getElementById('btnDownloadCurrent').disabled = !hasPhotos;
+      document.getElementById('btnDownloadAll').disabled = !hasPhotos;
+      document.getElementById('btnDownloadAllText').textContent =
+        state.photos.length > 1 ? `Download Semua (${state.photos.length} Foto - ZIP)` : 'Download Semua (ZIP)';
+
+      updateRatioButtons();
+      const activePreset = getRatioPreset(getActiveRatio());
+      document.getElementById('canvasResLabel').textContent = `${activePreset.w} × ${activePreset.h} px (${activePreset.label})`;
+      syncWatermarkUI(getActiveWatermark());
+      syncBorderUI(getActiveBorder());
+
+      if (photo) {
+        document.getElementById('fileNameLabel').textContent = photo.name;
+        document.getElementById('dimLabel').textContent = `${photo.natW}×${photo.natH}px`;
+        const badge = document.getElementById('orientationBadge');
+        const targetIsPortrait = getRatioPreset(photo.ratio).isPortrait;
+        if (photo.isLandscape) {
+          badge.innerHTML = `<i data-lucide="rotate-cw" class="w-3 h-3"></i> Landscape → ${photo.rotation}°${photo.autoRotate && targetIsPortrait ? ' (Auto)' : ''}`;
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-studio-accent/15 text-studio-accent border border-studio-accent/30 shrink-0';
+        } else {
+          badge.innerHTML = `<i data-lucide="smartphone" class="w-3 h-3"></i> Portrait → ${photo.rotation}°${photo.autoRotate && !targetIsPortrait ? ' (Auto)' : ''}`;
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0';
+        }
+        document.getElementById('toggleAutoRotate').checked = photo.autoRotate;
+        document.getElementById('sliderZoom').value = photo.zoom;
+        document.getElementById('valZoom').textContent = `${photo.zoom}%`;
+        document.getElementById('sliderOffsetX').value = photo.offsetX;
+        document.getElementById('valOffsetX').textContent = `${photo.offsetX}%`;
+        document.getElementById('sliderOffsetY').value = photo.offsetY;
+        document.getElementById('valOffsetY').textContent = `${photo.offsetY}%`;
+        document.querySelectorAll('.rot-btn').forEach(btn => {
+          const isAct = Number(btn.dataset.rot) === photo.rotation;
+          btn.className = isAct
+            ? 'rot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-accent/70 bg-studio-accent/15 text-studio-accent transition cursor-pointer'
+            : 'rot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer';
+        });
+      }
+
+      document.getElementById('photoCount').textContent = state.photos.length;
+      const thumbList = document.getElementById('thumbnailList');
+      thumbList.innerHTML = '';
+      state.photos.forEach((p, idx) => {
+        const isSelected = idx === state.activeIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectPhoto(idx);
+        btn.className = `relative shrink-0 w-14 h-20 rounded-lg overflow-hidden border-2 transition cursor-pointer ${isSelected ? 'border-studio-accent ring-2 ring-studio-accent/30' : 'border-studio-border opacity-70 hover:opacity-100'}`;
+        btn.innerHTML = `<img src="${p.thumbSrc || p.objectUrl}" alt="${p.name}" class="w-full h-full object-cover" /><span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/75 text-[9px] text-white font-medium">${p.isLandscape ? 'L' : 'P'}</span>`;
+        thumbList.appendChild(btn);
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPhotoToCanvas(photo, targetCanvas, scale = 1, usePreview = false) {
+      const { w: baseW, h: baseH } = getCanvasDims(photo.ratio);
+      const cw = Math.round(baseW * scale);
+      const ch = Math.round(baseH * scale);
+      targetCanvas.width = cw;
+      targetCanvas.height = ch;
+      const ctx = targetCanvas.getContext('2d');
+      const srcImg = usePreview && photo.previewImg ? photo.previewImg : photo.img;
+      const srcW = usePreview && photo.previewW ? photo.previewW : photo.natW;
+      const srcH = usePreview && photo.previewH ? photo.previewH : photo.natH;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, cw, ch);
+      const rad = (photo.rotation * Math.PI) / 180;
+      const isRot = photo.rotation === 90 || photo.rotation === 270;
+      const effW = isRot ? srcH : srcW;
+      const effH = isRot ? srcW : srcH;
+      const finalScale = Math.max(cw / effW, ch / effH) * (photo.zoom / 100);
+      ctx.save();
+      ctx.translate(cw / 2 + (photo.offsetX / 100) * (cw * 0.5), ch / 2 + (photo.offsetY / 100) * (ch * 0.5));
+      ctx.rotate(rad);
+      ctx.scale(finalScale, finalScale);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = usePreview ? 'low' : 'high';
+      ctx.drawImage(srcImg, -srcW / 2, -srcH / 2);
+      ctx.restore();
+
+      const wm = photo.watermark || state.watermark;
+      if (wm.enabled) drawWatermark(ctx, cw, ch, wm);
+      const border = photo.border || state.border;
+      if (border && border.size > 0) {
+        const bw = border.size * scale;
+        ctx.save();
+        ctx.strokeStyle = border.color || '#FFFFFF';
+        ctx.lineWidth = bw * 2;
+        ctx.strokeRect(0, 0, cw, ch);
+        ctx.restore();
+      }
+    }
+
+    function drawWatermark(ctx, cw, ch, wm) {
+      const x = (wm.x / 100) * cw;
+      const y = (wm.y / 100) * ch;
+      ctx.save();
+      ctx.globalAlpha = wm.opacity / 100;
+      ctx.translate(x, y);
+      ctx.rotate((wm.rotation * Math.PI) / 180);
+      if (wm.mode === 'png' && wm.pngImg) {
+        const targetW = (wm.size / 100) * cw;
+        const aspect = wm.pngImg.naturalHeight / (wm.pngImg.naturalWidth || 1);
+        ctx.drawImage(wm.pngImg, -targetW / 2, -(targetW * aspect) / 2, targetW, targetW * aspect);
+      } else if (wm.text && wm.text.trim() !== '') {
+        const fontSize = Math.round((wm.size / 1080) * Math.min(cw, ch) * 1.15);
+        const isBlack = wm.color === '#000000';
+        ctx.font = `500 ${fontSize}px "Barlow Condensed", "Inter", sans-serif`;
+        ctx.fillStyle = isBlack ? '#000000' : '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = isBlack ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.55)';
+        ctx.shadowBlur = Math.max(4, fontSize * 0.2);
+        ctx.fillText(wm.text, 0, 0);
+      }
+      ctx.restore();
+    }
+
+    function renderPreview() {
+      if (wmRafId) cancelAnimationFrame(wmRafId);
+      wmRafId = requestAnimationFrame(() => {
+        wmRafId = null;
+        const photo = getActivePhoto();
+        if (!photo) { previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height); return; }
+        renderPhotoToCanvas(photo, previewCanvas, PREVIEW_SCALE, true);
+      });
+    }
+
+    function downloadCurrent() {
+      const photo = getActivePhoto(); if (!photo) return;
+      const scale = Number(document.getElementById('exportScale').value) || 1;
+      const mimeType = document.getElementById('exportFormat').value;
+      const quality = mimeType === 'image/jpeg' ? 0.92 : undefined;
+      const offCanvas = document.createElement('canvas');
+      renderPhotoToCanvas(photo, offCanvas, scale, false);
+      offCanvas.toBlob((blob) => {
+        if (!blob) return showToast('Gagal mengekspor foto.', 'error');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${photo.name.replace(/\.[^/.]+$/, '')}_sideofiman_${photo.ratio.replace(':', 'x')}${scale > 1 ? `_${scale}x` : ''}.${getExportExtension(mimeType)}`;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast(`Foto berhasil didownload (${scale}x)!`, 'success');
+      }, mimeType, quality);
+    }
+
+    async function downloadAllZip() {
+      if (!state.photos.length) return;
+      const scale = Number(document.getElementById('exportScale').value) || 1;
+      const mimeType = document.getElementById('exportFormat').value;
+      const quality = mimeType === 'image/jpeg' ? 0.92 : undefined;
+      const ext = getExportExtension(mimeType);
+      const scaleTag = scale > 1 ? `_${scale}x` : '';
+      const btn = document.getElementById('btnDownloadAll');
+      btn.disabled = true;
+      showToast(`Menyiapkan ZIP (${state.photos.length} foto, ${scale}x)...`, 'info');
+      try {
+        const zip = new JSZip();
+        const offCanvas = document.createElement('canvas');
+        for (let i = 0; i < state.photos.length; i++) {
+          const p = state.photos[i];
+          renderPhotoToCanvas(p, offCanvas, scale, false);
+          const blob = await new Promise(resolve => offCanvas.toBlob(resolve, mimeType, quality));
+          if (blob) zip.file(`${String(i + 1).padStart(2, '0')}_${p.name.replace(/\.[^/.]+$/, '')}_sideofiman_${p.ratio.replace(':', 'x')}${scaleTag}.${ext}`, blob);
+        }
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `sideofiman_batch_${state.photos.length}foto${scaleTag}.zip`;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast('ZIP berhasil didownload!', 'success');
+      } catch (err) {
+        showToast('Gagal membuat file ZIP.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function setupWatermarkerListeners() {
+      document.getElementById('fileInput')?.addEventListener('change', (e) => {
+        if (e.target.files?.length) { handleFiles(e.target.files); e.target.value = ''; }
+      });
+      const dropZone = document.getElementById('dropZone');
+      const dragOverlay = document.getElementById('dragOverlay');
+      ['dragenter', 'dragover'].forEach(evt => {
+        dropZone?.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dragOverlay?.classList.remove('hidden'); });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dropZone?.addEventListener(evt, (e) => {
+          e.preventDefault(); e.stopPropagation();
+          if (evt === 'drop' || !dropZone.contains(e.relatedTarget)) dragOverlay?.classList.add('hidden');
+        });
+      });
+      dropZone?.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files); });
+      document.getElementById('sliderZoom')?.addEventListener('input', (e) => {
+        const photo = getActivePhoto(); if (!photo) return;
+        const val = Number(e.target.value); photo.zoom = val;
+        if (state.applyAll.framing) state.photos.forEach(p => { p.zoom = val; });
+        document.getElementById('valZoom').textContent = `${val}%`; renderPreview();
+      });
+      document.getElementById('sliderOffsetX')?.addEventListener('input', (e) => {
+        const photo = getActivePhoto(); if (!photo) return;
+        const val = Number(e.target.value); photo.offsetX = val;
+        if (state.applyAll.framing) state.photos.forEach(p => { p.offsetX = val; });
+        document.getElementById('valOffsetX').textContent = `${val}%`; renderPreview();
+      });
+      document.getElementById('sliderOffsetY')?.addEventListener('input', (e) => {
+        const photo = getActivePhoto(); if (!photo) return;
+        const val = Number(e.target.value); photo.offsetY = val;
+        if (state.applyAll.framing) state.photos.forEach(p => { p.offsetY = val; });
+        document.getElementById('valOffsetY').textContent = `${val}%`; renderPreview();
+      });
+      document.getElementById('toggleAutoRotate')?.addEventListener('change', (e) => {
+        const checked = e.target.checked, photo = getActivePhoto();
+        if (state.applyAll.framing || !photo) {
+          state.autoRotate = checked;
+          state.photos.forEach(p => { p.autoRotate = checked; p.rotation = computeAutoRotation(p.isLandscape, p.ratio, p.autoRotate); });
+        } else {
+          photo.autoRotate = checked; photo.rotation = computeAutoRotation(photo.isLandscape, photo.ratio, photo.autoRotate);
+        }
+        updateUIState(); renderPreview();
+      });
+      document.getElementById('toggleWatermark')?.addEventListener('change', (e) => {
+        const checked = e.target.checked;
+        getActiveWatermark().enabled = checked;
+        if (state.applyAll.watermark) { state.watermark.enabled = checked; state.photos.forEach(p => { p.watermark.enabled = checked; }); }
+        renderPreview();
+      });
+      document.getElementById('wmTextInput')?.addEventListener('input', (e) => {
+        const val = e.target.value;
+        getActiveWatermark().text = val;
+        if (state.applyAll.watermark || !getActivePhoto()) { state.watermark.text = val; state.photos.forEach(p => { p.watermark.text = val; }); }
+        try { localStorage.setItem(STORAGE_KEY_TEXT, val); } catch (_) {}
+        renderPreview();
+      });
+      document.getElementById('wmPngInput')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          try { localStorage.setItem(STORAGE_KEY_PNG, dataUrl); } catch (_) {}
+          loadSavedPng(dataUrl, true);
+          setWmMode('png');
+          showToast('Watermark PNG berhasil dimuat!', 'success');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+      document.getElementById('sliderWmX')?.addEventListener('input', (e) => {
+        const val = Number(e.target.value); getActiveWatermark().x = val;
+        if (state.applyAll.watermark) { state.watermark.x = val; state.photos.forEach(p => { p.watermark.x = val; }); }
+        document.getElementById('valWmX').textContent = `${val}%`; renderPreview();
+      });
+      document.getElementById('sliderWmY')?.addEventListener('input', (e) => {
+        const val = Number(e.target.value); getActiveWatermark().y = val;
+        if (state.applyAll.watermark) { state.watermark.y = val; state.photos.forEach(p => { p.watermark.y = val; }); }
+        document.getElementById('valWmY').textContent = `${val}%`; renderPreview();
+      });
+      document.getElementById('sliderWmSize')?.addEventListener('input', (e) => {
+        const val = Number(e.target.value); getActiveWatermark().size = val;
+        if (state.applyAll.watermark) { state.watermark.size = val; state.photos.forEach(p => { p.watermark.size = val; }); }
+        document.getElementById('valWmSize').textContent = `${val}`; renderPreview();
+      });
+      document.getElementById('sliderWmOpacity')?.addEventListener('input', (e) => {
+        const val = Number(e.target.value); getActiveWatermark().opacity = val;
+        if (state.applyAll.watermark) { state.watermark.opacity = val; state.photos.forEach(p => { p.watermark.opacity = val; }); }
+        document.getElementById('valWmOpacity').textContent = `${val}%`; renderPreview();
+      });
+      document.getElementById('sliderBorderSize')?.addEventListener('input', (e) => {
+        const val = Number(e.target.value); getActiveBorder().size = val;
+        if (state.applyAll.border || !getActivePhoto()) { state.border.size = val; state.photos.forEach(p => { p.border.size = val; }); }
+        document.getElementById('valBorderSize').textContent = `${val} px`; renderPreview();
+      });
+      document.getElementById('inputBorderColor')?.addEventListener('input', (e) => setBorderColor(e.target.value));
+    }
+
+    // Initialize UI on load
+    document.addEventListener('DOMContentLoaded', () => {
+      if (state.watermark.pngDataUrl) loadSavedPng(state.watermark.pngDataUrl, false);
+      setupWatermarkerListeners();
+      updateRatioButtons();
+      updateUIState();
+      renderPreview();
+      setupCollageListeners();
+      updateCollageUI();
+      renderCollage();
+      setupShowcaseListeners();
+      updateShowcaseUI();
+      renderShowcase();
+      if (window.lucide) lucide.createIcons();
+    });
   </script>
 </body>
 </html>
