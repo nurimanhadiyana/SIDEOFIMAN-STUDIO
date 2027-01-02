@@ -3,41 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@sideofiman — Story Watermarker</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Barlow Condensed for crisp watermark -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- JSZip untuk Download Semua (ZIP) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            wm: ['"Barlow Condensed"', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            studio: {
-              bg: '#0c0c0e',
-              panel: '#141417',
-              card: '#1b1b20',
-              border: '#27272e',
-              accent: '#e8b954', // warm matte amber
-            },
-          },
-        },
-      },
-    };
-  </script>
-
+  <title>SIDEOFIMAN Studio · V7</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0\.5{bottom:.125rem}.left-0\.5{left:.125rem}.right-0\.5{right:.125rem}.right-4{right:1rem}.top-0{top:0}.top-0\.5{top:.125rem}.top-4{top:1rem}.z-30{z-index:30}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.ml-0\.5{margin-left:.125rem}.ml-2{margin-left:.5rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:.125rem}.mt-1\.5{margin-top:.375rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-16{height:4rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-auto{height:auto}.h-full{height:100%}.max-h-10{max-height:2.5rem}.max-h-\[68vh\]{max-height:68vh}.min-h-\[460px\]{min-height:460px}.min-h-screen{min-height:100vh}.w-14{width:3.5rem}.w-16{width:4rem}.w-2\.5{width:.625rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-36{width:9rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-auto{width:auto}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[1440px\]{max-width:1440px}.max-w-\[180px\]{max-width:180px}.max-w-\[200px\]{max-width:200px}.max-w-full{max-width:100%}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.translate-y-1{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-1{--tw-translate-y:0.25rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-700\/60{border-color:rgba(4,120,87,.6)}.border-red-700\/60{border-color:rgba(185,28,28,.6)}.border-studio-accent{--tw-border-opacity:1;border-color:rgb(232 185 84/var(--tw-border-opacity,1))}.border-studio-accent\/30{border-color:rgba(232,185,84,.3)}.border-studio-accent\/40{border-color:rgba(232,185,84,.4)}.border-studio-accent\/60{border-color:rgba(232,185,84,.6)}.border-studio-accent\/70{border-color:rgba(232,185,84,.7)}.border-studio-border{--tw-border-opacity:1;border-color:rgb(39 39 46/var(--tw-border-opacity,1))}.border-zinc-500{--tw-border-opacity:1;border-color:rgb(113 113 122/var(--tw-border-opacity,1))}.border-zinc-600{--tw-border-opacity:1;border-color:rgb(82 82 91/var(--tw-border-opacity,1))}.bg-\[\#0C0C0E\]{--tw-bg-opacity:1;background-color:rgb(12 12 14/var(--tw-bg-opacity,1))}.bg-\[\#3B0B0B\]{--tw-bg-opacity:1;background-color:rgb(59 11 11/var(--tw-bg-opacity,1))}.bg-\[\#F3EFE6\]{--tw-bg-opacity:1;background-color:rgb(243 239 230/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-black\/80{background-color:rgba(0,0,0,.8)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-950\/90{background-color:rgba(2,44,34,.9)}.bg-red-950\/90{background-color:rgba(69,10,10,.9)}.bg-studio-accent{--tw-bg-opacity:1;background-color:rgb(232 185 84/var(--tw-bg-opacity,1))}.bg-studio-accent\/10{background-color:rgba(232,185,84,.1)}.bg-studio-accent\/15{background-color:rgba(232,185,84,.15)}.bg-studio-accent\/20{background-color:rgba(232,185,84,.2)}.bg-studio-bg{--tw-bg-opacity:1;background-color:rgb(12 12 14/var(--tw-bg-opacity,1))}.bg-studio-card{--tw-bg-opacity:1;background-color:rgb(27 27 32/var(--tw-bg-opacity,1))}.bg-studio-panel{--tw-bg-opacity:1;background-color:rgb(20 20 23/var(--tw-bg-opacity,1))}.bg-studio-panel\/60{background-color:rgba(20,20,23,.6)}.bg-studio-panel\/80{background-color:rgba(20,20,23,.8)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-1{padding-bottom:.25rem}.pt-0\.5{padding-top:.125rem}.pt-3{padding-top:.75rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:Inter,sans-serif}.font-wm{font-family:Barlow Condensed,Inter,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202/var(--tw-text-opacity,1))}.text-studio-accent{--tw-text-opacity:1;color:rgb(232 185 84/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-zinc-100{--tw-text-opacity:1;color:rgb(244 244 245/var(--tw-text-opacity,1))}.text-zinc-200{--tw-text-opacity:1;color:rgb(228 228 231/var(--tw-text-opacity,1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216/var(--tw-text-opacity,1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170/var(--tw-text-opacity,1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[\#e8b954\]{accent-color:#e8b954}.opacity-0{opacity:0}.opacity-70{opacity:.7}.opacity-75{opacity:.75}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-black\/70{--tw-shadow-color:rgba(0,0,0,.7);--tw-shadow:var(--tw-shadow-colored)}.shadow-studio-accent\/10{--tw-shadow-color:rgba(232,185,84,.1);--tw-shadow:var(--tw-shadow-colored)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-studio-accent\/30{--tw-ring-color:rgba(232,185,84,.3)}.ring-white\/10{--tw-ring-color:hsla(0,0%,100%,.1)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px)}.backdrop-blur-\[2px\],.backdrop-blur-md{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.selection\:bg-studio-accent\/30 ::-moz-selection{background-color:rgba(232,185,84,.3)}.selection\:bg-studio-accent\/30 ::selection{background-color:rgba(232,185,84,.3)}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-studio-accent\/30::-moz-selection{background-color:rgba(232,185,84,.3)}.selection\:bg-studio-accent\/30::selection{background-color:rgba(232,185,84,.3)}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-red-500\/40:hover{border-color:rgba(239,68,68,.4)}.hover\:border-studio-accent\/60:hover{border-color:rgba(232,185,84,.6)}.hover\:border-zinc-500:hover{--tw-border-opacity:1;border-color:rgb(113 113 122/var(--tw-border-opacity,1))}.hover\:bg-zinc-200:hover{--tw-bg-opacity:1;background-color:rgb(228 228 231/var(--tw-bg-opacity,1))}.hover\:bg-zinc-800:hover{--tw-bg-opacity:1;background-color:rgb(39 39 42/var(--tw-bg-opacity,1))}.hover\:text-red-400:hover{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.hover\:text-zinc-200:hover{--tw-text-opacity:1;color:rgb(228 228 231/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:opacity-100:hover{opacity:1}.hover\:brightness-110:hover{--tw-brightness:brightness(1.1);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:border-studio-accent\/70:focus{border-color:rgba(232,185,84,.7)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:min-h-\[580px\]{min-height:580px}.sm\:max-w-xs{max-width:20rem}.sm\:p-6{padding:1.5rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}</style>
   <style>
     /* Custom scrollbar ala darkroom */
     ::-webkit-scrollbar {
@@ -87,39 +54,142 @@
       background-image: radial-gradient(#232329 1px, transparent 1px);
       background-size: 18px 18px;
     }
-  </style>
-</head>
+  @font-face{font-family:"Barlow Condensed";font-weight:500;src:url(data:font/woff2;base64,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)}
+html{color-scheme:dark}
+body{font-family:system-ui,sans-serif}
+header>div:first-child{height:74px}
+header h1+p{display:none!important}
+header>div>div:first-child>div:first-child{width:37px;height:37px;background:#e8b954;color:#181511;border-radius:12px}
+header>div>div:first-child>div:first-child svg{width:25px;height:25px}
+.tabs{position:absolute;left:50%;transform:translateX(-50%);margin:0;padding:4px;border-radius:13px}
+.tabs button{height:35px;padding:0 16px;font-size:13px;border-radius:9px}
+.tabs button.bg-studio-card{background:#332b1d;color:#ffcc68}
+#btnHeaderUpload{padding:10px 16px;background:#242428;color:white;border:1px solid #39393e;border-radius:10px}
+main>aside{min-width:0}
+main>aside>div{background:#18181c;border-color:#2b2b31}
+main>aside h3{font-size:14px;letter-spacing:-.2px;text-transform:none;color:#fafafa;gap:9px}
+main>aside h3 svg{width:17px;height:17px}
+main>aside button,main>aside label,main>aside label span{font-size:12px}
+main .text-zinc-500{color:#a1a1aa}
+main .canvas-stage{background-color:#121215;background-image:radial-gradient(#2a2a30 .9px,transparent 1px);background-size:20px 20px;border-color:#424249;min-height:clamp(510px,77vh,850px)}
+#emptyState h2{font-size:26px;font-weight:650;letter-spacing:-.8px;margin-bottom:6px}
+#emptyState p,.privacy{color:#aaaab3;font-size:13px}
+#emptyState>p,.privacy{font-size:12px}
+#emptyState button,.privacy{display:flex;align-items:center;gap:8px}
+#emptyState button{margin-top:8px;background:#efbf60;color:#201800;padding:13px 30px;border-radius:12px;font-weight:650;font-size:14px}
+button:hover:not(:disabled){filter:brightness(1.16)}
+.privacy{position:absolute;bottom:22px}
+#emptyState.hidden~.privacy{display:none}
+.art{filter:drop-shadow(0 10px 10px #0005)}
+.ratio-tab{display:flex;align-items:center;justify-content:center;gap:8px;height:42px}
+.ratio-tab:before{content:"";width:var(--w);height:var(--h);border:1.5px solid;border-radius:2px}
+#previewCanvas{touch-action:none;cursor:grab}
+#previewCanvas:active{cursor:grabbing}
+.fold{display:flex;align-items:center;justify-content:space-between;width:100%;padding:2px 0}
+.fold:after{content:"";width:8px;height:8px;transform:rotate(45deg);border:solid #aaa;border-width:0 1.6px 1.6px 0;margin-right:6px}
+.fold[aria-expanded=true]:after{transform:rotate(225deg)}
+.fold[aria-expanded=false]~*{display:none}
+@media(min-width:1024px){
+main.grid{grid-template-columns:minmax(0,1fr) 390px;align-items:start}
+main.grid>section,main.grid>aside{grid-column:auto}
+main.grid>section{position:sticky;top:94px}
+main .canvas-stage:has(canvas:not(#previewCanvas)),#dropZone:has(#emptyState.hidden){min-height:48vh}
+main canvas{max-height:55vh!important}
+}
+@media(max-width:900px){
+header>div:first-child{height:112px;padding-bottom:48px}
+.tabs{bottom:7px;width:calc(100% - 28px);max-width:430px}
+.tabs button{flex:1;padding:0 4px;font-size:12px;justify-content:center}
+#btnHeaderUpload{padding:8px}
+header h1{font-size:14px}
+main .canvas-stage{min-height:410px}
+.art{width:186px}
+#emptyState h2{font-size:22px}
+#emptyState p{font-size:12px}
+main canvas{max-height:63svh!important}
+main>aside>div>div:first-child{flex-wrap:wrap}
+}
+@media(max-width:370px){.tabs svg,header h1 span span{display:none}.ratio-tab{gap:3px}}
+main>aside h3.uppercase{text-transform:none;letter-spacing:0;font-size:14px;color:#eee}
+@media(max-width:600px){#statusBar{flex-wrap:wrap}#statusBar>div{flex-wrap:wrap}#emptyState div p{font-size:0}#emptyState div p:after{content:"Pilih satu atau beberapa foto";font-size:13px}#emptyState>p{font-size:0}#emptyState>p:after{content:"JPG, PNG, WebP";font-size:12px}}
+</style>
+<meta name="theme-color" content="#121215">
+<style>
+#toastContainer *{pointer-events:none!important}
+.rail{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#cccbd2;font-size:12px}
+.rail button,.rail select,.rail input{background:#212126;border:1px solid #323238;border-radius:8px;padding:7px 11px;min-width:0}
+.rail button:hover,.rail button[aria-pressed=true]{background:#382e1b;color:#ffd475;border-color:#886831}
+.rail button:disabled{opacity:.45}
+#original7{margin-left:auto}
+#watermarkerView:has(#emptyState:not(.hidden)) #rail7{display:none}
+#mode7{margin-bottom:-4px}
+#mode7 strong{margin-right:auto;font-size:11px;letter-spacing:1.6px;color:#bbb}
+#preset7 select{flex:1}
+#preset7{padding-bottom:12px;border-bottom:1px solid #333}
+#hint7{color:#ecbe65;font-size:11px}
+#focus7{position:fixed;inset:0;z-index:90;background:#09090bf7;display:grid;place-items:center}
+#focus7 canvas{max-width:96vw;max-height:90svh}
+#focus7 button{position:absolute;top:12px;right:15px;background:#28282b;padding:9px 18px;border-radius:12px;color:white}
+#dropZone{background-image:radial-gradient(ellipse at 50% 43%,#d4963512,transparent 62%),radial-gradient(#303035 .9px,transparent 1px);background-size:auto,20px 20px}
+#dropZone:has(#emptyState.hidden){padding:10px}
+@media(max-width:600px){#watermarkerView{padding:10px}#rail7 button{padding:8px 6px;font-size:11px}#emptyState h2{font-size:19px}#dropZone:has(#emptyState.hidden){min-height:0}header h1{gap:3px}#previewWrapper>div:last-child{font-size:10px}}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="192.png"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js")</script></head>
 <body class="bg-studio-bg text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-studio-accent/30 selection:text-white">
 
   <!-- Toast Notification Container (Menggantikan alert()) -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" role="status" style="bottom:18px" class="fixed right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Header -->
   <header class="border-b border-studio-border bg-studio-panel/80 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-8 h-8 rounded-lg bg-studio-accent/15 border border-studio-accent/30 flex items-center justify-center text-studio-accent shrink-0">
-          <i data-lucide="aperture" class="w-4 h-4"></i>
+          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" />
+</svg>
+
         </div>
         <div class="truncate">
           <h1 class="text-sm sm:text-base font-semibold tracking-tight leading-none text-white flex items-center gap-2">
             <span>@sideofiman <span class="text-zinc-400 font-normal">Studio</span></span>
-            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-studio-accent/20 text-studio-accent border border-studio-accent/40">v6.3</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-studio-accent/20 text-studio-accent border border-studio-accent/40">V7.0</span>
           </h1>
           <p class="text-[11px] text-zinc-500 mt-0.5 hidden sm:block">Watermarker, Kolase & Showcase Studio</p>
         </div>
-        <!-- Main App Tabs (v6.0) -->
-        <div class="flex items-center bg-studio-bg border border-studio-border rounded-lg p-0.5 shrink-0 ml-2">
+        
+        <div class="flex items-center bg-studio-bg border border-studio-border rounded-lg p-0.5 shrink-0 ml-2 tabs">
           <button type="button" id="mainTabWatermarker" onclick="switchMainTab('watermarker')" class="px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition bg-studio-card text-white shadow-sm cursor-pointer flex items-center gap-1.5">
-            <i data-lucide="stamp" class="w-3.5 h-3.5"></i>
-            <span>Watermarker</span>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" />
+  <path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z" />
+  <path d="M5 22h14" />
+</svg>
+
+            <span>Watermark</span>
           </button>
           <button type="button" id="mainTabCollage" onclick="switchMainTab('collage')" class="px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition text-zinc-400 hover:text-zinc-200 cursor-pointer flex items-center gap-1.5">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" />
+</svg>
+
             <span>Kolase</span>
           </button>
           <button type="button" id="mainTabShowcase" onclick="switchMainTab('showcase')" class="px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md transition text-zinc-400 hover:text-zinc-200 cursor-pointer flex items-center gap-1.5">
-            <i data-lucide="gallery-vertical-end" class="w-3.5 h-3.5"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 2h10" />
+  <path d="M5 6h14" />
+  <rect width="18" height="12" x="3" y="10" rx="2" />
+</svg>
+
             <span>Showcase</span>
           </button>
         </div>
@@ -128,8 +198,13 @@
       <!-- Quick Upload -->
       <div class="flex items-center gap-2 shrink-0 min-w-0">
         <button id="btnHeaderUpload" type="button" onclick="handleHeaderUploadClick()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 text-xs font-semibold transition cursor-pointer shrink-0">
-          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-          <span>Upload Foto</span>
+          <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3v12" />
+  <path d="m17 8-5-5-5 5" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+</svg>
+
+          <span>Tambah foto</span>
         </button>
         <input id="fileInput" type="file" accept="image/*" multiple class="hidden" />
         <input id="collageFileInput" type="file" accept="image/*" multiple class="hidden" />
@@ -146,18 +221,32 @@
     <!-- Left/Center: Preview Stage -->
     <section class="lg:col-span-8 flex flex-col gap-4 min-w-0">
 
-      <!-- Info Bar Status Foto Aktif -->
+      <div class="rail" id="rail7">
+<button id="back7" title="Urungkan (Ctrl Z)">↶ Urungkan</button><button id="next7" title="Ulangi (Ctrl Shift Z)">↷ Ulangi</button>
+<button id="original7">Asli</button><button id="zoom7">⛶ Perbesar</button></div>
+<!-- Info Bar Status Foto Aktif -->
       <div id="statusBar" class="hidden flex-wrap items-center justify-between gap-2 bg-studio-panel border border-studio-border rounded-xl px-3.5 py-2.5 text-xs">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="orientationBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-studio-accent/15 text-studio-accent border border-studio-accent/30 shrink-0">
-            <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+            <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+</svg>
+
             Landscape → Auto 90° CW
           </span>
           <span id="fileNameLabel" class="text-zinc-300 truncate max-w-[200px] sm:max-w-xs font-medium"></span>
           <span id="dimLabel" class="text-zinc-500 hidden sm:inline"></span>
         </div>
         <button type="button" onclick="removeCurrentPhoto()" class="text-zinc-500 hover:text-red-400 inline-flex items-center gap-1 transition cursor-pointer">
-          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+</svg>
+
           <span class="hidden sm:inline">Hapus</span>
         </button>
       </div>
@@ -167,22 +256,38 @@
 
         <!-- Empty State (Sebelum ada foto) -->
         <div id="emptyState" class="text-center max-w-sm mx-auto flex flex-col items-center gap-4">
-          <div class="w-16 h-16 rounded-2xl bg-studio-card border border-studio-border flex items-center justify-center text-zinc-400">
-            <i data-lucide="image-plus" class="w-7 h-7"></i>
-          </div>
-          <div>
-            <h2 class="text-base font-semibold text-white">Drop foto street kamu di sini</h2>
-            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-              Bisa upload satu atau banyak foto sekaligus (batch). Foto landscape otomatis diputar <span class="text-studio-accent font-medium">90° CW</span> dan di-fill ke rasio Story <span class="text-zinc-200 font-medium">9:16</span> lengkap dengan watermark vertikal.
-            </p>
-          </div>
-          <button type="button" onclick="document.getElementById('fileInput').click()" class="px-4 py-2.5 rounded-xl bg-studio-accent text-black hover:brightness-110 text-xs font-semibold inline-flex items-center gap-2 transition cursor-pointer shadow-lg shadow-studio-accent/10">
-            <i data-lucide="folder-open" class="w-4 h-4"></i>
-            Pilih Foto dari Perangkat
-          </button>
-          <p class="text-[11px] text-zinc-500">Semua proses 100% di browser kamu — foto tidak dikirim ke server.</p>
-        </div>
 
+<svg viewBox="0 0 260 166" width="244" aria-hidden="true" class="art">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#695575"/><stop offset=".54" stop-color="#ff9364"/><stop offset="1" stop-color="#ffdb8c"/></linearGradient>
+<g id="print"><rect x="-5" y="-5" width="132" height="112" rx="6" fill="#faf1da"/><rect width="122" height="95" rx="3" fill="url(#sky)"/>
+<circle cx="78" cy="42" r="20" fill="#fff1bd"/>
+<path fill="#ad5551" d="M0 64V36H40V51H49V45H57V57H80V48H90V37H109V25H122V70Z"/>
+<path fill="#35263b" d="M0 6L34 21V52H42V60L62 64L92 55V34L122 18V95H0"/>
+<path fill="#100f20" d="M0 42L29 47V63L59 65L122 53V95H0"/>
+<path fill="#ea8763" d="M61 65L108 95H5Z"/>
+<path fill="#ffe2a0" d="M62 65L77 95H37Z"/>
+<path stroke="#261a2a" fill="none" d="M7 5Q65 48 121 4M0 20Q50 39 122 15M40 59V26H49"/>
+<path stroke="#ffcb76" stroke-width="3" d="M5 28L24 34M5 34L24 40M98 42L119 33M98 47L119 38"/>
+<g fill="#191524"><circle cx="69" cy="50" r="3"/><path d="M65 55Q69 51 73 55L75 67H72L76 80H72L68 69L64 79H60L65 66H63Z"/></g></g></defs>
+<use href="#print" transform="translate(18 49) rotate(-16) scale(.86)" style="filter:grayscale(1) brightness(.7)"/>
+<use href="#print" transform="translate(145 20) rotate(16) scale(.86)" style="filter:hue-rotate(175deg) brightness(.8)"/>
+<use href="#print" transform="translate(65 27) rotate(4)"/></svg>
+<div><h2>Pilih foto street kamu</h2><p>Seret foto ke sini atau tempel dengan Ctrl + V</p></div>
+<button onclick="handleHeaderUploadClick()"><svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 5h6" />
+  <path d="M19 2v6" />
+  <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+Pilih foto</button>
+<p>JPG, PNG, WebP · Bisa pilih beberapa foto</p>
+</div>
+<div class="privacy"><svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg>
+Offline · Foto tetap di perangkatmu</div>
         <!-- Preview Canvas Wrapper -->
         <div id="previewWrapper" class="hidden flex-col items-center justify-center w-full h-full">
           <div class="relative shadow-2xl shadow-black/70 rounded-lg overflow-hidden ring-1 ring-white/10 max-h-[68vh] flex items-center justify-center bg-black">
@@ -191,14 +296,19 @@
           <div class="mt-3 flex items-center gap-3 text-[11px] text-zinc-500">
             <span id="canvasResLabel">1080 × 1920 px (9:16)</span>
             <span>•</span>
-            <span>Preview Real-time</span>
+            <span>Geser foto untuk mengatur posisi</span>
           </div>
         </div>
 
         <!-- Drag Overlay -->
         <div id="dragOverlay" class="pointer-events-none hidden absolute inset-0 bg-studio-accent/10 border-2 border-studio-accent rounded-2xl flex items-center justify-center backdrop-blur-[2px]">
           <div class="bg-studio-panel px-5 py-3 rounded-xl border border-studio-accent/40 text-studio-accent font-medium text-sm flex items-center gap-2 shadow-xl">
-            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 13v8" />
+  <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" />
+  <path d="m9 16 3-3 3 3" />
+</svg>
+
             Lepaskan foto untuk mulai memproses
           </div>
         </div>
@@ -223,12 +333,16 @@
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="ratio" class="w-3.5 h-3.5 text-studio-accent"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="12" height="20" x="6" y="2" rx="2" />
+  <rect width="20" height="12" x="2" y="6" rx="2" />
+</svg>
+
             Rasio Kanvas
           </h3>
           <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">
             <input type="checkbox" class="apply-all-ratio accent-[#e8b954] rounded cursor-pointer" onchange="toggleApplyAll('ratio', this.checked)" />
-            <span>Terapkan ke semua gambar</span>
+            <span>Semua foto</span>
           </label>
         </div>
 
@@ -248,13 +362,17 @@
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="crop" class="w-3.5 h-3.5 text-studio-accent"></i>
-            Framing & Rotasi
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+  <path d="M18 22V8a2 2 0 0 0-2-2H2" />
+</svg>
+
+            Bingkai & Rotasi
           </h3>
           <div class="flex items-center gap-3">
             <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">
               <input id="applyAllFraming" type="checkbox" class="accent-[#e8b954] rounded cursor-pointer" onchange="toggleApplyAll('framing', this.checked)" />
-              <span>Terapkan ke semua gambar</span>
+              <span>Semua foto</span>
             </label>
             <button type="button" onclick="resetCurrentTransform()" class="text-[11px] text-zinc-500 hover:text-zinc-200 transition cursor-pointer">
               Reset
@@ -264,13 +382,13 @@
 
         <!-- Toggle Auto-Orientasi -->
         <label class="flex items-center justify-between gap-2 bg-studio-bg border border-studio-border rounded-lg px-3 py-2 cursor-pointer">
-          <span class="text-[11px] text-zinc-300">Auto-Rotate 90° CW sesuai orientasi ratio</span>
+          <span class="text-[11px] text-zinc-300">Putar otomatis mengikuti rasio</span>
           <input id="toggleAutoRotate" type="checkbox" checked class="accent-[#e8b954] rounded" />
         </label>
 
         <!-- Manual Rotate Buttons -->
         <div>
-          <label class="text-[11px] text-zinc-400 block mb-1.5">Override Rotasi Manual</label>
+          <label class="text-[11px] text-zinc-400 block mb-1.5">Rotasi manual</label>
           <div class="grid grid-cols-4 gap-1.5">
             <button type="button" data-rot="0" onclick="setManualRotation(0)" class="rot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer">0°</button>
             <button type="button" data-rot="90" onclick="setManualRotation(90)" class="rot-btn py-1.5 text-xs font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer">90°</button>
@@ -311,13 +429,18 @@
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="stamp" class="w-3.5 h-3.5 text-studio-accent"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" />
+  <path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z" />
+  <path d="M5 22h14" />
+</svg>
+
             Watermark
           </h3>
           <div class="flex items-center gap-3">
             <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">
               <input id="applyAllWatermark" type="checkbox" class="accent-[#e8b954] rounded cursor-pointer" onchange="toggleApplyAll('watermark', this.checked)" />
-              <span>Terapkan ke semua gambar</span>
+              <span>Semua foto</span>
             </label>
             <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer">
               <input id="toggleWatermark" type="checkbox" checked class="accent-[#e8b954] rounded" />
@@ -360,11 +483,20 @@
         <div id="wmPngOptions" class="hidden space-y-2">
           <div class="flex items-center gap-2">
             <button type="button" onclick="document.getElementById('wmPngInput').click()" class="flex-1 py-2 px-3 rounded-lg border border-dashed border-studio-border bg-studio-bg hover:border-studio-accent/60 text-xs text-zinc-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
-              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+</svg>
+
               <span id="wmPngBtnLabel">Upload PNG Watermark</span>
             </button>
             <button id="btnClearPng" type="button" onclick="clearCustomPng()" class="hidden p-2 rounded-lg border border-studio-border bg-studio-bg text-zinc-400 hover:text-red-400 transition cursor-pointer" title="Hapus PNG tersimpan">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+
             </button>
           </div>
           <div id="wmPngPreviewBox" class="hidden p-2 rounded-lg bg-black/50 border border-studio-border flex items-center justify-between gap-2">
@@ -429,12 +561,18 @@
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="frame" class="w-3.5 h-3.5 text-studio-accent"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="22" x2="2" y1="6" y2="6" />
+  <line x1="22" x2="2" y1="18" y2="18" />
+  <line x1="6" x2="6" y1="2" y2="22" />
+  <line x1="18" x2="18" y1="2" y2="22" />
+</svg>
+
             Border / Bingkai
           </h3>
           <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">
             <input id="applyAllBorder" type="checkbox" class="accent-[#e8b954] rounded cursor-pointer" onchange="toggleApplyAll('border', this.checked)" />
-            <span>Terapkan ke semua gambar</span>
+            <span>Semua foto</span>
           </label>
         </div>
 
@@ -462,19 +600,24 @@
         </div>
       </div>
 
-      <!-- Panel 4: Export & Download -->
+      <!-- Panel 4: Ekspor -->
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5 text-studio-accent"></i>
-            Export & Download
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+
+            Ekspor
           </h3>
           <div class="flex items-center gap-1.5">
             <select id="exportScale" class="bg-studio-bg border border-studio-border rounded-lg px-2 py-1 text-[11px] text-zinc-200 focus:outline-none cursor-pointer" title="Resolusi Export">
               <option value="1" selected>1x</option>
               <option value="2">2x</option>
               <option value="3">3x</option>
-            </select>
+            <option value="source">Asli*</option></select>
             <select id="exportFormat" class="bg-studio-bg border border-studio-border rounded-lg px-2 py-1 text-[11px] text-zinc-200 focus:outline-none cursor-pointer">
               <option value="image/jpeg">JPG (92% HQ)</option>
               <option value="image/png">PNG (Lossless)</option>
@@ -482,16 +625,26 @@
           </div>
         </div>
 
-        <button id="btnDownloadCurrent" type="button" onclick="downloadCurrent()" disabled
+        <small id="hint7" hidden>* Ukuran piksel foto setelah rotasi. Rasio kanvas diabaikan.</small><progress id="progress7" hidden style="width:100%;accent-color:#efbf60"></progress><button id="btnDownloadCurrent" type="button" onclick="downloadCurrent()" disabled
           class="w-full py-2.5 px-4 rounded-xl bg-studio-accent text-black font-semibold text-xs inline-flex items-center justify-center gap-2 hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          Download Foto Ini
+          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+
+          Unduh foto
         </button>
 
         <button id="btnDownloadAll" type="button" onclick="downloadAllZip()" disabled
           class="w-full py-2.5 px-4 rounded-xl bg-studio-card border border-studio-border text-zinc-200 font-medium text-xs inline-flex items-center justify-center gap-2 hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-          <i data-lucide="archive" class="w-4 h-4"></i>
-          <span id="btnDownloadAllText">Download Semua (ZIP)</span>
+          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="20" height="5" x="2" y="3" rx="1" />
+  <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+  <path d="M10 12h4" />
+</svg>
+
+          <span id="btnDownloadAllText">Unduh semua (ZIP)</span>
         </button>
       </div>
     </aside>
@@ -507,13 +660,26 @@
       <div class="flex flex-wrap items-center justify-between gap-2 bg-studio-panel border border-studio-border rounded-xl px-3.5 py-2.5 text-xs">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="collageStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-studio-accent/15 text-studio-accent border border-studio-accent/30 shrink-0">
-            <i data-lucide="layout-grid" class="w-3 h-3"></i>
+            <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" />
+</svg>
+
             Mode Kolase
           </span>
           <span id="collageActiveSlotLabel" class="text-zinc-300 font-medium">Pilih foto / slot untuk diatur</span>
         </div>
         <button type="button" onclick="clearCollagePhotos()" class="text-zinc-500 hover:text-red-400 inline-flex items-center gap-1 transition cursor-pointer">
-          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+</svg>
+
           <span class="hidden sm:inline">Kosongkan</span>
         </button>
       </div>
@@ -537,11 +703,15 @@
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-zinc-300">Slot Foto Kolase (<span id="collagePhotoCount">0</span>/10)</span>
           <button type="button" onclick="document.getElementById('collageFileInput').click()" class="text-[11px] text-studio-accent hover:underline transition cursor-pointer inline-flex items-center gap-1">
-            <i data-lucide="plus" class="w-3 h-3"></i> Tambah Foto
+            <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+ Tambah Foto
           </button>
         </div>
         <div id="collageSlotList" class="flex gap-2.5 overflow-x-auto pb-1">
-          <p class="text-[11px] text-zinc-500 py-2">Belum ada foto di kolase. Klik "Upload Foto" atau "Tambah Foto" untuk mulai.</p>
+          <p class="text-[11px] text-zinc-500 py-2">Belum ada foto di kolase. Klik "Tambah foto" atau "Tambah Foto" untuk mulai.</p>
         </div>
       </div>
     </section>
@@ -553,7 +723,12 @@
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-4">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="layout-template" class="w-3.5 h-3.5 text-studio-accent"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="18" height="7" x="3" y="3" rx="1" />
+  <rect width="9" height="7" x="3" y="14" rx="1" />
+  <rect width="5" height="7" x="16" y="14" rx="1" />
+</svg>
+
             Rasio & Pola Kolase
           </h3>
         </div>
@@ -595,7 +770,18 @@
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-4">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-studio-accent"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
+</svg>
+
             Atur Foto <span id="collageSelectedSlotNum" class="text-studio-accent ml-0.5">—</span>
           </h3>
           <button type="button" onclick="resetCollageSlot()" class="text-[11px] text-zinc-500 hover:text-zinc-200 transition cursor-pointer">Reset Slot</button>
@@ -604,13 +790,28 @@
         <!-- Reorder / Hapus Foto Slot -->
         <div class="grid grid-cols-3 gap-1.5">
           <button type="button" onclick="moveCollageSlot(-1)" class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1">
-            <i data-lucide="arrow-left" class="w-3 h-3"></i> Geser Kiri
+            <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+ Geser Kiri
           </button>
           <button type="button" onclick="moveCollageSlot(1)" class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1">
-            Geser Kanan <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            Geser Kanan <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+
           </button>
           <button type="button" onclick="removeCollageSlot()" class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-400 hover:text-red-400 hover:border-red-500/40 transition cursor-pointer inline-flex items-center justify-center gap-1">
-            <i data-lucide="trash-2" class="w-3 h-3"></i> Hapus
+            <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+</svg>
+ Hapus
           </button>
         </div>
 
@@ -656,7 +857,13 @@
       <!-- Collage Panel 3: Border & Separasi -->
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-4">
         <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-          <i data-lucide="frame" class="w-3.5 h-3.5 text-studio-accent"></i>
+          <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="22" x2="2" y1="6" y2="6" />
+  <line x1="22" x2="2" y1="18" y2="18" />
+  <line x1="6" x2="6" y1="2" y2="22" />
+  <line x1="18" x2="18" y1="2" y2="22" />
+</svg>
+
           Border & Separasi
         </h3>
 
@@ -690,11 +897,16 @@
         </div>
       </div>
 
-      <!-- Collage Panel 4: Export & Download -->
+      <!-- Collage Panel 4: Ekspor -->
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5 text-studio-accent"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+
             Export Kolase
           </h3>
           <div class="flex items-center gap-1.5">
@@ -712,7 +924,12 @@
 
         <button id="btnDownloadCollage" type="button" onclick="downloadCollage()"
           class="w-full py-2.5 px-4 rounded-xl bg-studio-accent text-black font-semibold text-xs inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer">
-          <i data-lucide="download" class="w-4 h-4"></i>
+          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+
           Download Kolase
         </button>
       </div>
@@ -729,13 +946,25 @@
       <div class="flex flex-wrap items-center justify-between gap-2 bg-studio-panel border border-studio-border rounded-xl px-3.5 py-2.5 text-xs">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-studio-accent/15 text-studio-accent border border-studio-accent/30 shrink-0">
-            <i data-lucide="gallery-vertical-end" class="w-3 h-3"></i>
+            <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 2h10" />
+  <path d="M5 6h14" />
+  <rect width="18" height="12" x="3" y="10" rx="2" />
+</svg>
+
             Mode Showcase
           </span>
           <span id="showcaseFileName" class="text-zinc-300 font-medium truncate">Belum ada foto utama</span>
         </div>
         <button type="button" onclick="clearShowcasePhoto()" class="text-zinc-500 hover:text-red-400 inline-flex items-center gap-1 transition cursor-pointer">
-          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+</svg>
+
           <span class="hidden sm:inline">Hapus Foto</span>
         </button>
       </div>
@@ -759,11 +988,15 @@
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-zinc-300">Foto Showcase (<span id="showcasePhotoCount">0</span>/10)</span>
           <button type="button" onclick="document.getElementById('showcasePhotoInput').click()" class="text-[11px] text-studio-accent hover:underline transition cursor-pointer inline-flex items-center gap-1">
-            <i data-lucide="plus" class="w-3 h-3"></i> Tambah Foto
+            <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+ Tambah Foto
           </button>
         </div>
         <div id="showcasePhotoList" class="flex gap-2.5 overflow-x-auto pb-1">
-          <p class="text-[11px] text-zinc-500 py-2">Belum ada foto. Klik "Upload Foto" atau "Tambah Foto" (maks. 10 foto).</p>
+          <p class="text-[11px] text-zinc-500 py-2">Belum ada foto. Klik "Tambah foto" atau "Tambah Foto" (maks. 10 foto).</p>
         </div>
       </div>
     </section>
@@ -774,7 +1007,11 @@
       <!-- Showcase Panel 1: Rasio & Foto Utama -->
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-4">
         <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-          <i data-lucide="ratio" class="w-3.5 h-3.5 text-studio-accent"></i>
+          <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="12" height="20" x="6" y="2" rx="2" />
+  <rect width="20" height="12" x="2" y="6" rx="2" />
+</svg>
+
           Rasio & Foto Utama
         </h3>
 
@@ -806,7 +1043,14 @@
         </div>
 
         <button type="button" onclick="document.getElementById('showcasePhotoInput').click()" class="w-full py-2 px-3 rounded-xl bg-studio-card border border-studio-border hover:border-studio-accent/60 text-xs text-zinc-200 font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer">
-          <i data-lucide="image-plus" class="w-4 h-4 text-studio-accent"></i>
+          <svg aria-hidden="true" class="w-4 h-4 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 5h6" />
+  <path d="M19 2v6" />
+  <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
           Tambah / Pilih Foto (Maks. 10)
         </button>
 
@@ -877,13 +1121,28 @@
 
           <div class="grid grid-cols-3 gap-1.5">
             <button type="button" onclick="moveShowcasePhoto(-1)" class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1">
-              <i data-lucide="arrow-left" class="w-3 h-3"></i> Geser Kiri
+              <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+ Geser Kiri
             </button>
             <button type="button" onclick="moveShowcasePhoto(1)" class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-300 hover:border-zinc-500 transition cursor-pointer inline-flex items-center justify-center gap-1">
-              Geser Kanan <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              Geser Kanan <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+
             </button>
             <button type="button" onclick="removeShowcasePhoto(showcaseState.activeSlot)" class="py-1.5 px-2 text-[11px] font-medium rounded-lg border border-studio-border bg-studio-card text-zinc-400 hover:text-red-400 hover:border-red-500/40 transition cursor-pointer inline-flex items-center justify-center gap-1">
-              <i data-lucide="trash-2" class="w-3 h-3"></i> Hapus
+              <svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+</svg>
+ Hapus
             </button>
           </div>
 
@@ -917,7 +1176,14 @@
       <!-- Showcase Panel 2: Background -->
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
         <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-          <i data-lucide="wallpaper" class="w-3.5 h-3.5 text-studio-accent"></i>
+          <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 17v4" />
+  <path d="M8 21h8" />
+  <path d="m9 17 6.1-6.1a2 2 0 0 1 2.81.01L22 15" />
+  <circle cx="8" cy="9" r="2" />
+  <rect x="2" y="3" width="20" height="14" rx="2" />
+</svg>
+
           Background
         </h3>
 
@@ -944,11 +1210,20 @@
         <div id="showcaseBgImageOpts" class="hidden flex-col gap-2">
           <div class="flex items-center gap-2">
             <button type="button" onclick="document.getElementById('showcaseBgInput').click()" class="flex-1 py-2 px-3 rounded-lg border border-dashed border-studio-border bg-studio-bg hover:border-studio-accent/60 text-xs text-zinc-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
-              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+</svg>
+
               <span id="showcaseBgBtnLabel">Upload Gambar Background</span>
             </button>
             <button id="btnClearShowcaseBg" type="button" onclick="clearShowcaseBg()" class="hidden p-2 rounded-lg border border-studio-border bg-studio-bg text-zinc-400 hover:text-red-400 transition cursor-pointer" title="Hapus background">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+
             </button>
           </div>
         </div>
@@ -957,7 +1232,13 @@
       <!-- Showcase Panel 3: Border Foto -->
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
         <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-          <i data-lucide="frame" class="w-3.5 h-3.5 text-studio-accent"></i>
+          <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="22" x2="2" y1="6" y2="6" />
+  <line x1="22" x2="2" y1="18" y2="18" />
+  <line x1="6" x2="6" y1="2" y2="22" />
+  <line x1="18" x2="18" y1="2" y2="22" />
+</svg>
+
           Border Foto
         </h3>
 
@@ -984,7 +1265,12 @@
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="stamp" class="w-3.5 h-3.5 text-studio-accent"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" />
+  <path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z" />
+  <path d="M5 22h14" />
+</svg>
+
             Watermark
           </h3>
           <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer">
@@ -1026,11 +1312,20 @@
         <div id="showcaseWmPngOpts" class="hidden space-y-2">
           <div class="flex items-center gap-2">
             <button type="button" onclick="document.getElementById('showcaseWmPngInput').click()" class="flex-1 py-2 px-3 rounded-lg border border-dashed border-studio-border bg-studio-bg hover:border-studio-accent/60 text-xs text-zinc-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
-              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+</svg>
+
               <span id="showcaseWmPngBtnLabel">Upload PNG Watermark</span>
             </button>
             <button id="btnClearShowcaseWmPng" type="button" onclick="clearShowcaseWmPng()" class="hidden p-2 rounded-lg border border-studio-border bg-studio-bg text-zinc-400 hover:text-red-400 transition cursor-pointer" title="Hapus PNG watermark">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+
             </button>
           </div>
           <div id="showcaseWmPngPreviewBox" class="hidden bg-studio-bg border border-studio-border rounded-lg p-2 flex items-center justify-center">
@@ -1067,7 +1362,12 @@
       <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5 text-studio-accent"></i>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-studio-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+
             Export Showcase
           </h3>
           <div class="flex items-center gap-1.5">
@@ -1085,7 +1385,12 @@
 
         <button id="btnDownloadShowcase" type="button" onclick="downloadShowcase()"
           class="w-full py-2.5 px-4 rounded-xl bg-studio-accent text-black font-semibold text-xs inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer">
-          <i data-lucide="download" class="w-4 h-4"></i>
+          <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+
           Download Showcase
         </button>
       </div>
@@ -1096,6 +1401,7 @@
     // =========================================================================
     // SHARED CONSTANTS, NAVIGATION & HELPERS
     // =========================================================================
+    function readSetting(k){try{return localStorage.getItem(k)}catch{return null}}
     const RATIO_PRESETS = {
       '9:16': { w: 1080, h: 1920, label: '9:16 Story', isPortrait: true },
       '2:3':  { w: 1200, h: 1800, label: '2:3', isPortrait: true },
@@ -1107,8 +1413,8 @@
       '5:4':  { w: 1350, h: 1080, label: '5:4', isPortrait: false },
     };
 
-    const PREVIEW_SCALE = 0.35;
-    const PREVIEW_MAX_DIM = 600;
+    const PREVIEW_SCALE = 0.55;
+    const PREVIEW_MAX_DIM = 1200;
     const THUMB_MAX_DIM = 160;
     let activeMainTab = 'watermarker';
 
@@ -1136,7 +1442,7 @@
       };
       el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 translate-y-1 opacity-0 ${colors[type] || colors.info}`;
       el.textContent = message;
-      container.appendChild(el);
+      container.replaceChildren(el);
       requestAnimationFrame(() => el.classList.remove('translate-y-1', 'opacity-0'));
       setTimeout(() => {
         el.classList.add('opacity-0', '-translate-y-1');
@@ -1259,7 +1565,7 @@
       wmGap: 34,
       wmSize: 22,
       wmOpacity: 90,
-      wmPngDataUrl: localStorage.getItem(STORAGE_KEY_PNG) || null,
+      wmPngDataUrl: readSetting(STORAGE_KEY_PNG) || null,
       wmPngImg: null,
     };
 
@@ -1422,7 +1728,7 @@
       const listEl = document.getElementById('showcasePhotoList');
       if (listEl) {
         if (showcaseState.photos.length === 0) {
-          listEl.innerHTML = '<p class="text-[11px] text-zinc-500 py-2">Belum ada foto. Klik "Upload Foto" atau "Tambah Foto" (maks. 10 foto).</p>';
+          listEl.innerHTML = '<p class="text-[11px] text-zinc-500 py-2">Belum ada foto. Klik "Tambah foto" atau "Tambah Foto" (maks. 10 foto).</p>';
         } else {
           listEl.innerHTML = '';
           showcaseState.photos.forEach((p, idx) => {
@@ -1431,7 +1737,7 @@
             wrap.onclick = () => selectShowcaseSlot(idx);
             wrap.className = `relative shrink-0 w-14 h-20 rounded-lg overflow-hidden border-2 bg-black cursor-pointer transition ${isSelected ? 'border-studio-accent ring-2 ring-studio-accent/30' : 'border-studio-border opacity-75 hover:opacity-100'}`;
             wrap.innerHTML = `
-              <img src="${p.thumbSrc || p.objectUrl}" alt="${p.name}" class="w-full h-full object-cover" />
+              <img src="${p.thumbSrc || p.objectUrl}" alt="Foto" class="w-full h-full object-cover" />
               <span class="absolute bottom-0.5 left-0.5 px-1 rounded bg-black/75 text-[9px] text-white font-medium">${idx + 1}</span>
               <button type="button" onclick="event.stopPropagation(); removeShowcasePhoto(${idx})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/80 text-zinc-300 hover:text-red-400 flex items-center justify-center text-[10px] leading-none cursor-pointer" title="Hapus foto">×</button>
             `;
@@ -2179,7 +2485,7 @@
       document.getElementById('collagePhotoCount').textContent = collageState.items.length;
       const list = document.getElementById('collageSlotList');
       if (collageState.items.length === 0) {
-        list.innerHTML = '<p class="text-[11px] text-zinc-500 py-2">Belum ada foto di kolase. Klik "Upload Foto" atau "Tambah Foto" untuk mulai.</p>';
+        list.innerHTML = '<p class="text-[11px] text-zinc-500 py-2">Belum ada foto di kolase. Klik "Tambah foto" atau "Tambah Foto" untuk mulai.</p>';
       } else {
         list.innerHTML = '';
         collageState.items.forEach((item, idx) => {
@@ -2188,7 +2494,7 @@
           btn.type = 'button';
           btn.onclick = () => selectCollageSlot(idx);
           btn.className = `relative shrink-0 w-14 h-20 rounded-lg overflow-hidden border-2 transition cursor-pointer ${isSelected ? 'border-studio-accent ring-2 ring-studio-accent/30' : 'border-studio-border opacity-75 hover:opacity-100'}`;
-          btn.innerHTML = `<img src="${item.thumbSrc || item.objectUrl}" alt="${item.name}" class="w-full h-full object-cover" /><span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/75 text-[9px] text-white font-medium">${idx + 1}</span>`;
+          btn.innerHTML = `<img src="${item.thumbSrc || item.objectUrl}" alt="Foto" class="w-full h-full object-cover" /><span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/75 text-[9px] text-white font-medium">${idx + 1}</span>`;
           list.appendChild(btn);
         });
       }
@@ -2341,9 +2647,9 @@
       watermark: {
         enabled: true,
         mode: 'text',
-        text: localStorage.getItem(STORAGE_KEY_TEXT) || 'COPYRIGHT©SIDEOFIMAN. ALL RIGHTS RESERVED',
+        text: readSetting(STORAGE_KEY_TEXT) || 'COPYRIGHT©SIDEOFIMAN. ALL RIGHTS RESERVED',
         color: '#FFFFFF',
-        pngDataUrl: localStorage.getItem(STORAGE_KEY_PNG) || null,
+        pngDataUrl: readSetting(STORAGE_KEY_PNG) || null,
         pngImg: null,
         preset: 'left-vertical',
         x: 10,
@@ -2366,7 +2672,7 @@
     function getActiveRatio() { const p = getActivePhoto(); return p ? p.ratio : state.ratio; }
 
     function computeAutoRotation(isLandscape, ratioKey, autoRotateEnabled) {
-      if (!autoRotateEnabled) return 0;
+      if (!autoRotateEnabled || ratioKey==='1:1') return 0;
       const targetIsPortrait = getRatioPreset(ratioKey).isPortrait;
       if (isLandscape && targetIsPortrait) return 90;
       if (!isLandscape && !targetIsPortrait) return 90;
@@ -2695,7 +3001,7 @@
       document.getElementById('btnDownloadCurrent').disabled = !hasPhotos;
       document.getElementById('btnDownloadAll').disabled = !hasPhotos;
       document.getElementById('btnDownloadAllText').textContent =
-        state.photos.length > 1 ? `Download Semua (${state.photos.length} Foto - ZIP)` : 'Download Semua (ZIP)';
+        state.photos.length > 1 ? `Unduh semua (${state.photos.length} Foto - ZIP)` : 'Unduh semua (ZIP)';
 
       updateRatioButtons();
       const activePreset = getRatioPreset(getActiveRatio());
@@ -2709,10 +3015,18 @@
         const badge = document.getElementById('orientationBadge');
         const targetIsPortrait = getRatioPreset(photo.ratio).isPortrait;
         if (photo.isLandscape) {
-          badge.innerHTML = `<i data-lucide="rotate-cw" class="w-3 h-3"></i> Landscape → ${photo.rotation}°${photo.autoRotate && targetIsPortrait ? ' (Auto)' : ''}`;
+          badge.innerHTML = `<svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+</svg>
+ Landscape → ${photo.rotation}°${photo.autoRotate && targetIsPortrait ? ' (Auto)' : ''}`;
           badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-studio-accent/15 text-studio-accent border border-studio-accent/30 shrink-0';
         } else {
-          badge.innerHTML = `<i data-lucide="smartphone" class="w-3 h-3"></i> Portrait → ${photo.rotation}°${photo.autoRotate && !targetIsPortrait ? ' (Auto)' : ''}`;
+          badge.innerHTML = `<svg aria-hidden="true" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+  <path d="M12 18h.01" />
+</svg>
+ Portrait → ${photo.rotation}°${photo.autoRotate && !targetIsPortrait ? ' (Auto)' : ''}`;
           badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0';
         }
         document.getElementById('toggleAutoRotate').checked = photo.autoRotate;
@@ -2739,14 +3053,19 @@
         btn.type = 'button';
         btn.onclick = () => selectPhoto(idx);
         btn.className = `relative shrink-0 w-14 h-20 rounded-lg overflow-hidden border-2 transition cursor-pointer ${isSelected ? 'border-studio-accent ring-2 ring-studio-accent/30' : 'border-studio-border opacity-70 hover:opacity-100'}`;
-        btn.innerHTML = `<img src="${p.thumbSrc || p.objectUrl}" alt="${p.name}" class="w-full h-full object-cover" /><span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/75 text-[9px] text-white font-medium">${p.isLandscape ? 'L' : 'P'}</span>`;
+        btn.innerHTML = `<img src="${p.thumbSrc || p.objectUrl}" alt="Foto" class="w-full h-full object-cover" /><span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/75 text-[9px] text-white font-medium">${p.isLandscape ? 'L' : 'P'}</span>`;
         thumbList.appendChild(btn);
       });
       if (window.lucide) lucide.createIcons();
     }
 
     function renderPhotoToCanvas(photo, targetCanvas, scale = 1, usePreview = false) {
-      const { w: baseW, h: baseH } = getCanvasDims(photo.ratio);
+      let { w: baseW, h: baseH } = getCanvasDims(photo.ratio);
+      if(scale==='source'||(usePreview&&document.getElementById('exportScale').value==='source')){
+        const turn=photo.rotation%180!==0;
+        const w=turn?photo.natH:photo.natW,h=turn?photo.natW:photo.natH;
+        baseH=h*baseW/w; scale=usePreview?Math.min(1100/w,1100/h)*w/baseW:w/baseW;
+      }
       const cw = Math.round(baseW * scale);
       const ch = Math.round(baseH * scale);
       targetCanvas.width = cw;
@@ -2815,13 +3134,17 @@
         wmRafId = null;
         const photo = getActivePhoto();
         if (!photo) { previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height); return; }
+        if(document.querySelector('#original7').getAttribute('aria-pressed')==='true'){
+          previewCanvas.width=photo.previewW;previewCanvas.height=photo.previewH;
+          previewCtx.drawImage(photo.previewImg,0,0);return;
+        }
         renderPhotoToCanvas(photo, previewCanvas, PREVIEW_SCALE, true);
       });
     }
 
     function downloadCurrent() {
       const photo = getActivePhoto(); if (!photo) return;
-      const scale = Number(document.getElementById('exportScale').value) || 1;
+      const scale = Number(document.getElementById('exportScale').value) || 'source';
       const mimeType = document.getElementById('exportFormat').value;
       const quality = mimeType === 'image/jpeg' ? 0.92 : undefined;
       const offCanvas = document.createElement('canvas');
@@ -2831,32 +3154,33 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${photo.name.replace(/\.[^/.]+$/, '')}_sideofiman_${photo.ratio.replace(':', 'x')}${scale > 1 ? `_${scale}x` : ''}.${getExportExtension(mimeType)}`;
+        a.download = `${photo.name.replace(/\.[^/.]+$/, '')}_sideofiman_${scale==='source'?'asli':photo.ratio.replace(':', 'x')}${scale > 1 ? `_${scale}x` : ''}.${getExportExtension(mimeType)}`;
         document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-        showToast(`Foto berhasil didownload (${scale}x)!`, 'success');
+        showToast(`Foto berhasil diunduh!`, 'success');
       }, mimeType, quality);
     }
 
     async function downloadAllZip() {
       if (!state.photos.length) return;
-      const scale = Number(document.getElementById('exportScale').value) || 1;
+      const scale = Number(document.getElementById('exportScale').value) || 'source';
       const mimeType = document.getElementById('exportFormat').value;
       const quality = mimeType === 'image/jpeg' ? 0.92 : undefined;
       const ext = getExportExtension(mimeType);
       const scaleTag = scale > 1 ? `_${scale}x` : '';
       const btn = document.getElementById('btnDownloadAll');
       btn.disabled = true;
-      showToast(`Menyiapkan ZIP (${state.photos.length} foto, ${scale}x)...`, 'info');
+      showToast(`Menyiapkan ZIP (${state.photos.length} foto)...`, 'info');
       try {
-        const zip = new JSZip();
+        const zip = {}; const batch = state.photos.map(p=>({...p,watermark:{...p.watermark},border:{...p.border}}));
+        progress7.max=batch.length;progress7.value=0;progress7.hidden=false;
         const offCanvas = document.createElement('canvas');
-        for (let i = 0; i < state.photos.length; i++) {
-          const p = state.photos[i];
+        for (let i = 0; i < batch.length; i++) {
+          const p = batch[i];progress7.value=i+1;
           renderPhotoToCanvas(p, offCanvas, scale, false);
           const blob = await new Promise(resolve => offCanvas.toBlob(resolve, mimeType, quality));
-          if (blob) zip.file(`${String(i + 1).padStart(2, '0')}_${p.name.replace(/\.[^/.]+$/, '')}_sideofiman_${p.ratio.replace(':', 'x')}${scaleTag}.${ext}`, blob);
+          if (!blob) throw Error(); zip[`${String(i + 1).padStart(2, '0')}_${p.name.replace(/\.[^/.]+$/, '')}_sideofiman_${scale==='source'?'asli':p.ratio.replace(':', 'x')}${scaleTag}.${ext}`] = new Uint8Array(await blob.arrayBuffer());
         }
-        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const zipBlob = new Blob([packImages(zip)],{type:'application/zip'});
         const url = URL.createObjectURL(zipBlob);
         const a = document.createElement('a');
         a.href = url; a.download = `sideofiman_batch_${state.photos.length}foto${scaleTag}.zip`;
@@ -2865,7 +3189,7 @@
       } catch (err) {
         showToast('Gagal membuat file ZIP.', 'error');
       } finally {
-        btn.disabled = false;
+        progress7.hidden=true;btn.disabled = !state.photos.length;
       }
     }
 
@@ -2983,5 +3307,362 @@
       if (window.lucide) lucide.createIcons();
     });
   </script>
-</body>
+<script>(()=>{var S=Uint8Array,I=Uint16Array,ur=Int32Array,lr=new S([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),vr=new S([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),mr=new S([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),Ur=function(r,t){for(var n=new I(31),e=0;e<31;++e)n[e]=t+=1<<r[e-1];for(var a=new ur(n[30]),e=1;e<30;++e)for(var i=n[e];i<n[e+1];++i)a[i]=i-n[e]<<5|e;return{b:n,r:a}},Cr=Ur(lr,2),$r=Cr.b,or=Cr.r;$r[28]=258,or[258]=28;var Fr=Ur(vr,0),kr=Fr.b,xr=Fr.r,fr=new I(32768);for(p=0;p<32768;++p)H=(p&43690)>>1|(p&21845)<<1,H=(H&52428)>>2|(H&13107)<<2,H=(H&61680)>>4|(H&3855)<<4,fr[p]=((H&65280)>>8|(H&255)<<8)>>1;var H,p,_=(function(r,t,n){for(var e=r.length,a=0,i=new I(t);a<e;++a)r[a]&&++i[r[a]-1];var f=new I(t);for(a=1;a<t;++a)f[a]=f[a-1]+i[a-1]<<1;var h;if(n){h=new I(1<<t);var v=15-t;for(a=0;a<e;++a)if(r[a])for(var s=a<<4|r[a],o=t-r[a],u=f[r[a]-1]++<<o,g=u|(1<<o)-1;u<=g;++u)h[fr[u]>>v]=s}else for(h=new I(e),a=0;a<e;++a)r[a]&&(h[a]=fr[f[r[a]-1]++]>>15-r[a]);return h}),Y=new S(288);for(p=0;p<144;++p)Y[p]=8;var p;for(p=144;p<256;++p)Y[p]=9;var p;for(p=256;p<280;++p)Y[p]=7;var p;for(p=280;p<288;++p)Y[p]=8;var p,rr=new S(32);for(p=0;p<32;++p)rr[p]=5;var p,jr=_(Y,9,0);var Lr=_(rr,5,0);var Tr=function(r){return(r+7)/8|0},Ir=function(r,t,n){return(t==null||t<0)&&(t=0),(n==null||n>r.length)&&(n=r.length),new S(r.subarray(t,n))};var Pr=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","invalid extra field","date not in range 1980-2099","filename too long","stream finishing","invalid zip data","comment too long"],Q=function(r,t,n){var e=new Error(t||Pr[r]);if(e.code=r,Error.captureStackTrace&&Error.captureStackTrace(e,Q),!n)throw e;return e};var N=function(r,t,n){n<<=t&7;var e=t/8|0;r[e]|=n,r[e+1]|=n>>8},k=function(r,t,n){n<<=t&7;var e=t/8|0;r[e]|=n,r[e+1]|=n>>8,r[e+2]|=n>>16},ar=function(r,t){for(var n=[],e=0;e<r.length;++e)r[e]&&n.push({s:e,f:r[e]});var a=n.length,i=n.slice();if(a<=1){var f=a&&n[0].s,h=new S(f+1);return h[f]=1,{t:h,l:1}}n.sort(function(B,x){return B.f-x.f}),n.push({s:-1,f:25001});var v=n[0],s=n[1],o=0,u=1,g=2;for(n[0]={s:-1,f:v.f+s.f,l:v,r:s};u!=a-1;)v=n[n[o].f<n[g].f?o++:g++],s=n[o!=u&&n[o].f<n[g].f?o++:g++],n[u++]={s:-1,f:v.f+s.f,l:v,r:s};for(var U=i[0].s,e=1;e<a;++e)i[e].s>U&&(U=i[e].s);var y=new I(U+1),w=sr(n[u-1],y,0);if(w>t){var e=0,m=0,C=w-t,F=1<<C;for(i.sort(function(x,c){return y[c.s]-y[x.s]||x.f-c.f});e<a;++e){var q=i[e].s;if(y[q]>t)m+=F-(1<<w-y[q]),y[q]=t;else break}for(m>>=C;m>0;){var O=i[e].s;y[O]<t?m-=1<<t-y[O]++-1:++e}for(;e>=0&&m;--e){var A=i[e].s;y[A]==t&&(--y[A],++m)}w=t}return{t:new S(y),l:w}},sr=function(r,t,n){return r.s==-1?Math.max(sr(r.l,t,n+1),sr(r.r,t,n+1)):t[r.s]=n},zr=function(r){for(var t=r.length;t&&!r[--t];);for(var n=new I(++t),e=0,a=r[0],i=1,f=function(v){n[e++]=v},h=1;h<=t;++h)if(r[h]==a&&h!=t)++i;else{if(!a&&i>2){for(;i>138;i-=138)f(32754);i>2&&(f(i>10?i-11<<5|28690:i-3<<5|12305),i=0)}else if(i>3){for(f(a),--i;i>6;i-=6)f(8304);i>2&&(f(i-3<<5|8208),i=0)}for(;i--;)f(a);i=1,a=r[h]}return{c:n.subarray(0,e),n:t}},b=function(r,t){for(var n=0,e=0;e<t.length;++e)n+=r[e]*t[e];return n},Br=function(r,t,n){var e=n.length,a=Tr(t+2);r[a]=e,r[a+1]=e>>8,r[a+2]=r[a]^255,r[a+3]=r[a+1]^255;for(var i=0;i<e;++i)r[a+i+4]=n[i];return(a+4+e)*8},Ar=function(r,t,n,e,a,i,f,h,v,s,o){N(t,o++,n),++a[256];for(var u=ar(a,15),g=u.t,U=u.l,y=ar(i,15),w=y.t,m=y.l,C=zr(g),F=C.c,q=C.n,O=zr(w),A=O.c,B=O.n,x=new I(19),c=0;c<F.length;++c)++x[F[c]&31];for(var c=0;c<A.length;++c)++x[A[c]&31];for(var W=ar(x,7),l=W.t,P=W.l,T=19;T>4&&!l[mr[T-1]];--T);var d=s+5<<3,Z=b(a,Y)+b(i,rr)+f,E=b(a,g)+b(i,w)+f+14+3*T+b(x,l)+2*x[16]+3*x[17]+7*x[18];if(v>=0&&d<=Z&&d<=E)return Br(t,o,r.subarray(v,v+s));var $,M,G,R;if(N(t,o,1+(E<Z)),o+=2,E<Z){$=_(g,U,0),M=g,G=_(w,m,0),R=w;var tr=_(l,P,0);N(t,o,q-257),N(t,o+5,B-1),N(t,o+10,T-4),o+=14;for(var c=0;c<T;++c)N(t,o+3*c,l[mr[c]]);o+=3*T;for(var j=[F,A],X=0;X<2;++X)for(var J=j[X],c=0;c<J.length;++c){var L=J[c]&31;N(t,o,tr[L]),o+=l[L],L>15&&(N(t,o,J[c]>>5&127),o+=J[c]>>12)}}else $=jr,M=Y,G=Lr,R=rr;for(var c=0;c<h;++c){var D=e[c];if(D>255){var L=D>>18&31;k(t,o,$[L+257]),o+=M[L+257],L>7&&(N(t,o,D>>23&31),o+=lr[L]);var K=D&31;k(t,o,G[K]),o+=R[K],K>3&&(k(t,o,D>>5&8191),o+=vr[K])}else k(t,o,$[D]),o+=M[D]}return k(t,o,$[256]),o+M[256]},Hr=new ur([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),Nr=new S(0),Rr=function(r,t,n,e,a,i){var f=i.z==null?r.length:i.z,h=new S(e+f+5*(1+Math.ceil(f/7e3))+a),v=h.subarray(e,h.length-a),s=i.l,o=(i.r||0)&7,u=i.w||0;if(t){o&&(v[0]=i.r>>3);for(var g=Hr[t-1],U=g>>13,y=g&8191,w=(1<<n)-1,m=i.p||new I(32768),C=i.h||new I(w+1),F=Math.ceil(n/3),q=2*F,O=function(ir){return(r[ir]^r[ir+1]<<F^r[ir+2]<<q)&w},A=new ur(25e3),B=new I(288),x=new I(32),c=0,W=0,l=i.i||0,P=0,T=u;l+2<f;++l){var d=O(l),Z=l&32767,E=C[d];if(m[Z]=E,C[d]=Z,u<=l){var $=f-l;if((c>7e3||P>24576)&&($>423||!s)){o=Ar(r,v,0,A,B,x,W,P,T,l-T,o),P=c=W=0,T=l;for(var M=0;M<286;++M)B[M]=0;for(var M=0;M<30;++M)x[M]=0}var G=2,R=0,tr=y,j=Z-E&32767;if($>2&&d==O(l-j))for(var X=Math.min(U,$)-1,J=Math.min(32767,l),L=Math.min(258,$);j<=J&&--tr&&Z!=E;){if(r[l+G]==r[l+G-j]){for(var D=0;D<L&&r[l+D]==r[l+D-j];++D);if(D>G){if(G=D,R=j,D>X)break;for(var K=Math.min(j,D-2),pr=0,M=0;M<K;++M){var nr=l-j+M&32767,Gr=m[nr],gr=nr-Gr&32767;gr>pr&&(pr=gr,E=nr)}}}Z=E,E=m[Z],j+=Z-E&32767}if(R){A[P++]=268435456|or[G]<<18|xr[R];var yr=or[G]&31,wr=xr[R]&31;W+=lr[yr]+vr[wr],++B[257+yr],++x[wr],u=l+G,++c}else A[P++]=r[l],++B[r[l]]}}for(l=Math.max(l,u);l<f;++l)A[P++]=r[l],++B[r[l]];o=Ar(r,v,s,A,B,x,W,P,T,l-T,o),s||(i.r=o&7|v[o/8|0]<<3,o-=7,i.h=C,i.p=m,i.i=l)}else{for(var qr=Math.max(f,u+s),l=u;l<qr;l+=65535){var er=l+65535;er>=f&&(v[o/8|0]=s,er=f),o=Br(v,o+1,r.subarray(l,er))}i.i=f}return Ir(h,0,e+Tr(o)+a)},Vr=(function(){for(var r=new Int32Array(256),t=0;t<256;++t){for(var n=t,e=9;--e;)n=(n&1&&-306674912)^n>>>1;r[t]=n}return r})(),Wr=function(){var r=-1;return{p:function(t){for(var n=r,e=0;e<t.length;++e)n=Vr[n&255^t[e]]^n>>>8;r=n},d:function(){return~r}}};var Yr=function(r,t,n,e,a){if(!a&&(a={l:1},t.dictionary)){var i=t.dictionary.subarray(-32768),f=new S(i.length+r.length);f.set(i),f.set(r,i.length),r=f,a.w=i.length}return Rr(r,t.level==null?6:t.level,t.mem==null?a.l?Math.ceil(Math.max(8,Math.min(13,Math.log(r.length)))*1.5):20:12+t.mem,n,e,a)},cr=function(r,t){var n={};for(var e in r)n[e]=r[e];for(var e in t)n[e]=t[e];return n};var z=function(r,t,n){for(;n;++t)r[t]=n,n>>>=8},V=function(r,t,n){for(;n;++t)n-=r[t]=n%256,n/=256};function dr(r,t){return Yr(r,t||{},0,0)}var Or=function(r,t,n,e){for(var a in r){var i=r[a],f=t+a,h=e;Array.isArray(i)&&(h=cr(e,i[1]),i=i[0]),ArrayBuffer.isView(i)?n[f]=[i,h]:(n[f+="/"]=[new S(0),h],Or(i,f,n,e))}},Mr=typeof TextEncoder<"u"&&new TextEncoder,Jr=typeof TextDecoder<"u"&&new TextDecoder,Kr=0;try{Jr.decode(Nr,{stream:!0}),Kr=1}catch{}function Sr(r,t){if(t){for(var n=new S(r.length),e=0;e<r.length;++e)n[e]=r.charCodeAt(e);return n}if(Mr)return Mr.encode(r);for(var a=r.length,i=new S(r.length+(r.length>>1)),f=0,h=function(o){i[f++]=o},e=0;e<a;++e){if(f+5>i.length){var v=new S(f+8+(a-e<<1));v.set(i),i=v}var s=r.charCodeAt(e);s<128||t?h(s):s<2048?(h(192|s>>6),h(128|s&63)):s>55295&&s<57344?(s=65536+((s&1023)<<10)|r.charCodeAt(++e)&1023,h(240|s>>18),h(128|s>>12&63),h(128|s>>6&63),h(128|s&63)):(h(224|s>>12),h(128|s>>6&63),h(128|s&63))}return Ir(i,0,f)}var Zr=function(r){var t=0;if(r)for(var n in r){var e=r[n].length;t+=e+4}return t>65535&&Q(9),t},hr=function(r,t,n){return Math.max(r,t,n)>4294967295?n<0?20:28:0},Dr=function(r,t,n,e,a,i,f,h){var v=e.length,s=h&&h.length,o=n.extra,u=n.size;o&&o[1]&&Q(9),z(r,t,f>=0?33639248:67324752),t+=4,f>=0&&(r[t++]=20,r[t++]=n.os),r[t]=20,t+=2,r[t++]=n.flag<<1|(i<0&&8),r[t++]=a&&8,r[t++]=n.compression,r[t++]=n.compression>>8;var g=new Date(n.mtime==null?Date.now():n.mtime),U=g.getFullYear()-1980;if((U<0||U>119)&&Q(10),z(r,t,U<<25|g.getMonth()+1<<21|g.getDate()<<16|g.getHours()<<11|g.getMinutes()<<5|g.getSeconds()>>1),t+=4,i>=0){var y=hr(u,i,f);if(y){var w=new S(y-4);o=cr(o||{},{1:w}),V(w,0,u),V(w,8,i),f>=0&&(V(w,16,f),f=4294967295),u=i=4294967295}z(r,t,n.crc),z(r,t+4,i),z(r,t+8,u)}z(r,t+12,v),z(r,t+14,Zr(o)),t+=16,f>=0&&(z(r,t,s),z(r,t+6,n.attrs),z(r,t+10,f),t+=14),r.set(e,t),t+=v;for(var m in o){var C=o[m],F=C.length;z(r,t,+m),z(r,t+2,F),r.set(C,t+4),t+=4+F}return s&&(r.set(h,t),t+=s),t},Qr=function(r,t){return r>65535||t>4294967295?98:22},Xr=function(r,t,n,e,a,i){(e>65535||i>4294967295)&&(z(r,t,101075792),r[t+4]=44,r[t+12]=r[t+14]=45,V(r,t+24,e),V(r,t+32,e),V(r,t+40,a),V(r,t+48,i),z(r,t+56,117853008),V(r,t+64,t+n),r[t+72]=1,e=65535,a=i=4294967295,t+=76),z(r,t,101010256),z(r,t+8,e),z(r,t+10,e),z(r,t+12,a),z(r,t+16,i)};function Er(r,t){t||(t={});var n=Object.create(null),e=[];Or(r,"",n,t);var a=0,i=0;for(var f in n){var h=n[f],v=h[0],s=h[1],o=s.level==0?0:8,u=Sr(f),g=u.length,U=s.comment,y=U&&Sr(U),w=y?y.length:0,m=Zr(s.extra);g>65535&&Q(11),w>65535&&Q(15);var C=o?dr(v,s):v,F=C.length,q=Wr();q.p(v),e.push(cr(s,{size:v.length,crc:q.d(),c:C,f:u,m:y,u:g!=f.length||y&&U.length!=w,o:a,compression:o}));var O=30+g+m+hr(v.length,F,-1)+F;i+=O+46+g+m+hr(v.length,F,a)+w,a+=O}for(var A=new S(i+Qr(e.length,a)),B=a,x=i-a,c=0;c<e.length;++c){var u=e[c];A.set(u.c,Dr(A,u.o,u,u.f,u.u,u.c.length,-1)),a=Dr(A,a,u,u.f,u.u,u.c.length,u.o,u.m)}return Xr(A,a,0,e.length,x,B),A}window.packImages=r=>Er(r,{level:0});})();
+
+for(const b of document.querySelectorAll('.ratio-tab')){
+ const [w,h]=b.dataset.ratio.split(':').map(Number)
+ b.style.setProperty('--w',17*w/Math.max(w,h)+'px')
+ b.style.setProperty('--h',17*h/Math.max(w,h)+'px')
+}
+for(const panel of [...document.querySelectorAll('#watermarkerView aside>div')].slice(2,4)){
+ const h=panel.querySelector('h3'), row=h.parentElement
+ const b=document.createElement('button')
+ b.className='fold'
+ b.setAttribute('aria-expanded','false')
+ b.append(h)
+ panel.prepend(b)
+ row.style.justifyContent='space-between'
+ b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')
+}
+function importImages(files){
+ const dt=new DataTransfer()
+ for(const f of files)if(f.type.startsWith('image/'))dt.items.add(f)
+ if(!dt.files.length)return
+ const input=document.getElementById({watermarker:'fileInput',collage:'collageFileInput',showcase:'showcasePhotoInput'}[activeMainTab])
+ input.files=dt.files
+ input.dispatchEvent(new Event('change'))
+}
+document.addEventListener('paste',e=>{if(e.clipboardData.files.length)importImages(e.clipboardData.files)})
+document.addEventListener('dragover',e=>e.preventDefault())
+document.addEventListener('drop',e=>{e.preventDefault();importImages(e.dataTransfer.files)})
+const surface=document.getElementById('previewCanvas')
+let drag
+surface.onpointerdown=e=>{
+ const p=getActivePhoto()
+ if(!p||!e.isPrimary||original7.matches('[aria-pressed=true]'))return
+ surface.setPointerCapture(e.pointerId)
+ drag={x:e.clientX,y:e.clientY,a:p.offsetX,b:p.offsetY}
+}
+function adjust(id,n){
+ const el=document.getElementById('slider'+id)
+ el.value=Math.round(n)
+ el.dispatchEvent(new Event('input'))
+}
+surface.onpointermove=e=>{
+ if(!drag||!surface.hasPointerCapture(e.pointerId))return
+ adjust('OffsetX',drag.a+200*(e.clientX-drag.x)/surface.clientWidth)
+ adjust('OffsetY',drag.b+200*(e.clientY-drag.y)/surface.clientHeight)
+}
+surface.onlostpointercapture=()=>drag=null
+document.addEventListener('keydown',e=>{
+ if(activeMainTab!=='watermarker'||e.target.matches('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey)return
+ const d={ArrowLeft:-1,ArrowRight:1}[e.key]
+ if(d&&state.photos.length>1)selectPhoto((state.activeIndex+d+state.photos.length)%state.photos.length)
+})
+document.fonts.load('500 18px "Barlow Condensed"').then(()=>{renderPreview();renderShowcase()})
+;(()=>{
+const q=id=>document.getElementById(id), aside=document.querySelector('#watermarkerView aside')
+aside.insertAdjacentHTML('afterbegin','<section class="rail" id="mode7"><strong>EDITOR</strong><button id="simple7">Simple</button><button id="pro7">Pro</button></section>')
+function mode(pro){
+ for(const b of aside.querySelectorAll('.fold'))b.setAttribute('aria-expanded',pro)
+ q('simple7').setAttribute('aria-pressed',!pro)
+ q('pro7').setAttribute('aria-pressed',pro)
+ try{localStorage.setItem('studioMode',pro?'pro':'simple')}catch{}
+}
+q('simple7').onclick=()=>mode(false)
+q('pro7').onclick=()=>mode(true)
+mode(readSetting('studioMode')==='pro')
+const grid=aside.querySelector('.ratio-tab').parentElement
+grid.insertAdjacentHTML('beforebegin','<div class="rail" id="social7"><button onclick="setRatio(\'9:16\')">Story</button><button onclick="setRatio(\'4:5\')">Feed</button><button onclick="setRatio(\'1:1\')">Kotak</button><button id="series7" title="Terapkan rasio 4:5 ke seluruh antrean">Carousel 4:5</button></div>')
+RATIO_PRESETS['1:1']={w:1080,h:1080,label:'1:1',isPortrait:false}
+q('series7').onclick=()=>{
+ const old=state.applyAll.ratio;state.applyAll.ratio=true;setRatio('4:5');state.applyAll.ratio=old
+ showToast('Rasio 4:5 untuk semua foto','success')
+}
+const oldUpdate=updateRatioButtons
+updateRatioButtons=()=>{
+ oldUpdate()
+ document.querySelectorAll('#social7 button').forEach((b,i)=>b.setAttribute('aria-pressed',getActiveRatio()===['9:16','4:5','1:1'][i]))
+}
+updateRatioButtons()
+const fold=aside.querySelector('.fold')
+fold.insertAdjacentHTML('afterend','<div class="rail" id="preset7"><select id="saved7" aria-label="Preset watermark"></select><button id="save7">Simpan</button><button id="delete7">Hapus</button></div>')
+const key='studioPreset7', list=q('saved7')
+let presets=[]
+try{presets=JSON.parse(readSetting(key)||'[]')}catch{}
+function refresh(){
+ list.replaceChildren(new Option('Preset watermark',''),...presets.map(p=>new Option(p.name,p.name)))
+}
+refresh()
+function persist(items){
+ try{localStorage.setItem(key,JSON.stringify(items));presets=items;refresh();return true}
+ catch{showToast('Penyimpanan browser penuh atau diblokir.','error')}
+}
+q('save7').onclick=()=>{
+ const name=prompt('Nama preset watermark')?.trim()
+ if(!name)return
+ if(presets.some(p=>p.name===name)&&!confirm('Timpa preset ini?'))return
+ const {pngImg,...wm}=getActiveWatermark()
+ if(wm.mode==='text')wm.pngDataUrl=null
+ if(persist([...presets.filter(p=>p.name!==name),{name,wm}])){list.value=name;showToast('Preset tersimpan','success')}
+}
+q('delete7').onclick=()=>{if(list.value&&confirm('Hapus preset ini?'))persist(presets.filter(p=>p.name!==list.value))}
+list.onchange=async()=>{
+ const entry=presets.find(p=>p.name===list.value)
+ if(!entry)return
+ const wm={...entry.wm,pngImg:null}
+ if(wm.pngDataUrl){
+ wm.pngImg=new Image();wm.pngImg.src=wm.pngDataUrl
+ try{await wm.pngImg.decode()}catch{return showToast('Logo gagal dimuat','error')}
+ }
+ Object.assign(getActiveWatermark(),wm)
+ if(state.applyAll.watermark)for(const p of [state,...state.photos])p.watermark={...wm}
+ updateUIState();renderPreview()
+}
+q('exportScale').onchange=e=>{q('hint7').hidden=e.target.value!=='source';renderPreview()}
+q('original7').onclick=function(){
+ this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')
+ this.textContent=this.matches('[aria-pressed=true]')?'Hasil':'Asli'
+ renderPreview()
+}
+q('zoom7').onclick=()=>{
+ const layer=document.createElement('div'),c=document.createElement('canvas')
+ layer.id='focus7';layer.innerHTML='<button>Tutup ×</button>'
+ c.width=surface.width;c.height=surface.height;c.getContext('2d').drawImage(surface,0,0)
+ layer.append(c);document.body.append(layer)
+ layer.onclick=()=>layer.remove()
+}
+const undo=[],redo=[]
+function snap(){
+ return [state,...state.photos].map(({id,ratio,rotation,zoom,offsetX,offsetY,autoRotate,watermark,border})=>({id,ratio,rotation,zoom,offsetX,offsetY,autoRotate,watermark:{...watermark},border:{...border}}))
+}
+let prev=snap(),gesture=false,grouped=false
+function buttons(){q('back7').disabled=!undo.length;q('next7').disabled=!redo.length}
+function track(){
+ const now=snap()
+ if(now.length!==prev.length||now.some((p,i)=>p.id!==prev[i].id)){undo.length=redo.length=0;q('original7').setAttribute('aria-pressed','false');q('original7').textContent='Asli'}
+ else if(JSON.stringify(now,(k,v)=>k==='pngDataUrl'?undefined:v)!==JSON.stringify(prev,(k,v)=>k==='pngDataUrl'?undefined:v)||now.some((p,i)=>p.watermark.pngDataUrl!==prev[i].watermark.pngDataUrl)){
+ if(!grouped)undo.push(prev)
+ grouped=gesture
+ if(undo.length>40)undo.shift()
+ redo.length=0
+ q('original7').setAttribute('aria-pressed','false');q('original7').textContent='Asli'
+ }
+ prev=now;buttons()
+}
+const oldRender=renderPreview
+renderPreview=()=>{
+ track();const p=getActivePhoto()
+ if(p){
+ const source=q('exportScale').value==='source',r=getRatioPreset(p.ratio)
+ let w=r.w,h=r.h
+ if(source){w=p.natW;h=p.natH;if(p.rotation%180)[w,h]=[h,w]}
+ else{w*=Number(q('exportScale').value);h*=Number(q('exportScale').value)}
+ q('canvasResLabel').textContent=w+' × '+h+' px · '+(source?'Asli':p.ratio)
+ }
+ oldRender()
+}
+document.addEventListener('pointerdown',()=>{gesture=true;grouped=false},true)
+for(const ev of ['pointerup','pointercancel'])document.addEventListener(ev,()=>gesture=grouped=false,true)
+function go(from,to){
+ if(!from.length)return
+ to.push(snap())
+ const data=from.pop()
+ ;[state,...state.photos].forEach((p,i)=>Object.assign(p,data[i]))
+ prev=snap();updateUIState();renderPreview()
+}
+buttons()
+q('back7').onclick=()=>go(undo,redo)
+q('next7').onclick=()=>go(redo,undo)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')q('focus7')?.remove()
+ if(activeMainTab==='watermarker'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.matches('input,textarea')){
+ e.preventDefault();q(e.shiftKey?'next7':'back7').click()
+ }
+})
+})()
+</script></body>
 </html>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
